@@ -20,7 +20,7 @@ permissions:
 jobs:
   pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 340
     env:
       FTP_HOST: ${{ secrets.FTP_HOST }}
       FTP_USER: ${{ secrets.FTP_USER }}
@@ -52,8 +52,26 @@ jobs:
             git switch -c "$BRANCH"
           fi
 
+      # What was already downloaded by an earlier run (even one that ran out of time).
+      - name: Restore the partial download
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/wiki-incoming
+          key: wiki-incoming-${{ github.run_id }}
+          restore-keys: wiki-incoming-
+
       - name: Download the wiki into public/
+        timeout-minutes: 320
+        env:
+          WIKI_INCOMING: ${{ runner.temp }}/wiki-incoming
         run: bash scripts/wiki-ftp.sh pull
+
+      - name: Keep the download for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/wiki-incoming
+          key: wiki-incoming-${{ github.run_id }}
 
       - name: Commit and open the PR
         run: |
