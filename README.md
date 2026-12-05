@@ -27,4 +27,4 @@ As páginas ficam em `/wiki/Página`. Os links antigos `/index.php?title=Página
 | `FTP_PASSWORD` | senha FTP |
 | `FTP_PORT` | porta (opcional, padrão 21) |
 
-Variável opcional `WIKI_FTP_DIR`: pasta da wiki no FTP (padrão `/`).
+Variável `WIKI_FTP_DIR` (Settings → Secrets and variables → Actions → Variables): pasta da wiki no FTP, a que tem o `LocalSettings.php` (ex.: `/public_html`). Os workflows se recusam a rodar se não encontrarem o `LocalSettings.php` nela, para nunca enviar ou baixar a pasta errada.
