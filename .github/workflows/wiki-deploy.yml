@@ -1,6 +1,7 @@
 name: Deploy wiki (FTP)
 
 # Push on master: sends only what changed in public/. Manual run: full upload, simulated by default.
+# Before sending, the server is compared with the repository and the deploy stops if anything there is missing here.
 # Never deletes on the server and never touches LocalSettings.php, uploads, cache or logs
 # (except the one-time line that loads public/settings/site.php, see scripts/wiki-ftp.sh wire).
 on:
@@ -48,6 +49,18 @@ jobs:
 
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # Nothing is sent unless the repository has everything that is on the FTP now (same files, same
+      # content as the commit the server should be at). Otherwise: run "Pull wiki from FTP" first.
+      - name: The repository must have all of the server's content
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            bash scripts/wiki-ftp.sh verify "$BEFORE"
+          elif [ "$MODE" = "changed" ]; then
+            bash scripts/wiki-ftp.sh verify HEAD~1
+          else
+            bash scripts/wiki-ftp.sh verify HEAD
+          fi
 
       - name: Upload public/
         run: |

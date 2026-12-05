@@ -5,6 +5,7 @@
 #   wiki-ftp.sh changed <before-sha> <after-sha>   upload only the files changed in public/ between the commits
 #   wiki-ftp.sh full                               upload all of public/ (size compare, never deletes)
 #   wiki-ftp.sh pull                               download the server's wiki into public/ (never deletes)
+#   wiki-ftp.sh verify <ref>                       fail if the server has a file missing from, or different in, <ref>
 #   wiki-ftp.sh wire                               make the server's LocalSettings.php load public/settings/site.php
 #                                                  (once; keeps a dated LocalSettings.backup-*.php, never a .bak the web server would show as text, and checks the PHP before uploading)
 #
@@ -81,6 +82,35 @@ case "${1:-}" in
     mkdir -p "$local_dir"
     rsync -a --checksum --no-perms "$incoming"/ "$local_dir"/
     ;;
+  verify)
+    # The repository must hold everything that is on the server before anything is sent: every server file
+    # must exist in <ref> with the same content. Otherwise the deploy stops and asks for a pull first.
+    ref="${2:?ref}"
+    if [[ "$ref" =~ ^0+$ ]] || ! git cat-file -e "$ref^{commit}" 2>/dev/null; then ref="HEAD"; fi
+    # Inside the work tree, so .gitattributes (line endings) apply when hashing like git does.
+    check=".wiki-verify"
+    rm -rf "$check"; mkdir -p "$check"
+    trap 'rm -rf "$check"' EXIT
+    lftp_run "mirror --no-perms --parallel=4 $EXCLUDES \"${remote:-/}\" \"$check\"" >/dev/null
+    declare -A tree=()
+    while IFS=$'\t' read -r meta path; do tree["${path#"$local_dir"/}"]="${meta##* }"; done \
+      < <(git ls-tree -r "$ref" -- "$local_dir/")
+    missing=0; differ=0
+    while IFS= read -r -d '' file; do
+      rel="${file#"$check"/}"
+      protected "$rel" && continue
+      if [ -z "${tree[$rel]:-}" ]; then
+        echo "only on the server: $rel"; missing=$((missing + 1)); continue
+      fi
+      sha="$(git hash-object --path="$local_dir/$rel" "$file")"
+      if [ "$sha" != "${tree[$rel]}" ]; then echo "different on the server: $rel"; differ=$((differ + 1)); fi
+    done < <(find "$check" -type f -print0)
+    echo "Server vs $(git rev-parse --short "$ref"): $missing only on the server, $differ different."
+    if [ $((missing + differ)) -gt 0 ]; then
+      echo "::error::The repository does not have everything that is on the FTP. Run 'Pull wiki from FTP', merge its PR, then deploy."
+      exit 1
+    fi
+    ;;
   wire)
     [ -f "$local_dir/settings/site.php" ] || { echo "No settings/site.php in the repository: nothing to wire."; exit 0; }
     if [ "$dry" = "true" ]; then echo "(dry run: LocalSettings.php not checked)"; exit 0; fi
@@ -106,5 +136,5 @@ put \"$work/LocalSettings.php\" -o \"$remote/LocalSettings.php\""
     echo "LocalSettings.php now loads settings/site.php (backup: LocalSettings.backup-$stamp.php)."
     ;;
   *)
-    echo "usage: $0 changed <before> <after> | full | pull | wire" >&2; exit 2 ;;
+    echo "usage: $0 changed <before> <after> | full | pull | verify <ref> | wire" >&2; exit 2 ;;
 esac
