@@ -87,10 +87,13 @@ case "${1:-}" in
     lftp_run "mirror --reverse --verbose --ignore-time --no-perms --parallel=4 $(dryflag) $EXCLUDES \"$local_dir\" \"${remote:-/}\""
     ;;
   pull)
-    # Into an empty folder, then merged by content: git checkout dates say nothing about the server's.
-    incoming="$(mktemp -d)"
-    trap 'rm -rf "$incoming"' EXIT
-    lftp_run "mirror --verbose --no-perms --parallel=4 $(dryflag) $EXCLUDES \"${remote:-/}\" \"$incoming\""
+    # Into a separate folder, then merged by content: git checkout dates say nothing about the server's.
+    # WIKI_INCOMING keeps that folder between runs (the workflow caches it), so a big first download
+    # that hits the time limit resumes where it stopped: mirror only fetches what is new or different.
+    incoming="${WIKI_INCOMING:-}"
+    if [ -z "$incoming" ]; then incoming="$(mktemp -d)"; trap 'rm -rf "$incoming"' EXIT; fi
+    mkdir -p "$incoming"
+    lftp_run "mirror --verbose --no-perms --parallel=8 $(dryflag) $EXCLUDES \"${remote:-/}\" \"$incoming\""
     [ "$dry" = "true" ] && exit 0
     mkdir -p "$local_dir"
     rsync -a --checksum --no-perms "$incoming"/ "$local_dir"/
