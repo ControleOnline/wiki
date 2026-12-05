@@ -13,4 +13,8 @@ RewriteEngine On
 # the subsequent rule will catch it.
 RewriteCond %{HTTPS} off
 RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Friendly URLs: /wiki/Página is served by index.php (see settings/site.php).
+RewriteBase /
+RewriteRule ^wiki(/.*)?$ index.php [L,QSA]
 </IfModule>
