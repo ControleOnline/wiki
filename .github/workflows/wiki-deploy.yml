@@ -1,0 +1,76 @@
+name: Deploy wiki (FTP)
+
+# Push on master: sends only what changed in public/. Manual run: full upload, simulated by default.
+# Before sending, the server is compared with the repository and the deploy stops if anything there is missing here.
+# Never deletes on the server and never touches LocalSettings.php, uploads, cache or logs
+# (except the one-time line that loads public/settings/site.php, see scripts/wiki-ftp.sh wire).
+on:
+  push:
+    branches: [master]
+    paths: ['public/**']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full = todo o public/; changed = só o último commit'
+        type: choice
+        options: [full, changed]
+        default: full
+      dry_run:
+        description: 'Simular (lista o que seria enviado, não envia nada)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: wiki-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_PORT: ${{ secrets.FTP_PORT }}
+      WIKI_FTP_DIR: ${{ vars.WIKI_FTP_DIR }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+      EVENT: ${{ github.event_name }}
+      MODE: ${{ inputs.mode }}
+      BEFORE: ${{ github.event.before }}
+      AFTER: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # Nothing is sent unless the repository has everything that is on the FTP now (same files, same
+      # content as the commit the server should be at). Otherwise: run "Pull wiki from FTP" first.
+      - name: The repository must have all of the server's content
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            bash scripts/wiki-ftp.sh verify "$BEFORE"
+          elif [ "$MODE" = "changed" ]; then
+            bash scripts/wiki-ftp.sh verify HEAD~1
+          else
+            bash scripts/wiki-ftp.sh verify HEAD
+          fi
+
+      - name: Upload public/
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            bash scripts/wiki-ftp.sh changed "$BEFORE" "$AFTER"
+          elif [ "$MODE" = "changed" ]; then
+            bash scripts/wiki-ftp.sh changed HEAD~1 HEAD
+          else
+            bash scripts/wiki-ftp.sh full
+          fi
+
+      - name: Load the versioned settings (public/settings/site.php)
+        run: bash scripts/wiki-ftp.sh wire

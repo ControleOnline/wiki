@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "rc": 1,
+  "branch": "rc/1.0.0-rc.1",
+  "baseMaster": "a949a1ff3c8ef2efe5493d6327c4a350e10d1122",
+  "tasks": [6],
+  "frozen": true,
+  "repositories": {
+    "ControleOnline/wiki": "7057eb3076f4dbccb20091f8b97b140a34ad005f"
+  }
+}
