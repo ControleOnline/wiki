@@ -47,6 +47,19 @@ EOF
 
 dryflag() { [ "$dry" = "true" ] && echo "--dry-run" || true; }
 
+# Never touch a folder that is not the wiki: the FTP root of a hosting is often the account's home
+# (.bash_history, mail, other sites) and the wiki lives below it (e.g. WIKI_FTP_DIR=/public_html).
+ensure_wiki_root() {
+  if ! lftp_run "cls \"$remote/LocalSettings.php\"" >/dev/null 2>&1; then
+    echo "::error::No LocalSettings.php in '${remote:-/}' on the FTP: set the repository variable WIKI_FTP_DIR to the wiki's folder (e.g. /public_html)." >&2
+    exit 1
+  fi
+}
+
+case "${1:-}" in
+  changed|full|pull|verify) ensure_wiki_root ;;
+esac
+
 case "${1:-}" in
   changed)
     before="${2:?before sha}"; after="${3:?after sha}"
