@@ -11,10 +11,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = todo o public/; changed = só o último commit'
+        description: 'full = todo o public/; changed = só o que mudou desde "since"'
         type: choice
         options: [full, changed]
         default: full
+      since:
+        description: 'Modo changed: enviar o que mudou desde este commit/tag (padrão: commit anterior)'
+        required: false
+        default: ''
       dry_run:
         description: 'Simular (lista o que seria enviado, não envia nada)'
         type: boolean
@@ -40,6 +44,7 @@ jobs:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
       EVENT: ${{ github.event_name }}
       MODE: ${{ inputs.mode }}
+      SINCE: ${{ inputs.since || 'HEAD~1' }}
       BEFORE: ${{ github.event.before }}
       AFTER: ${{ github.sha }}
     steps:
@@ -55,9 +60,9 @@ jobs:
       - name: The repository must have all of the server's content
         run: |
           if [ "$EVENT" = "push" ]; then
-            bash scripts/wiki-ftp.sh verify "$BEFORE"
+            bash scripts/wiki-ftp.sh verify "$BEFORE" "$AFTER"
           elif [ "$MODE" = "changed" ]; then
-            bash scripts/wiki-ftp.sh verify HEAD~1
+            bash scripts/wiki-ftp.sh verify "$SINCE" HEAD
           else
             bash scripts/wiki-ftp.sh verify HEAD
           fi
@@ -67,7 +72,7 @@ jobs:
           if [ "$EVENT" = "push" ]; then
             bash scripts/wiki-ftp.sh changed "$BEFORE" "$AFTER"
           elif [ "$MODE" = "changed" ]; then
-            bash scripts/wiki-ftp.sh changed HEAD~1 HEAD
+            bash scripts/wiki-ftp.sh changed "$SINCE" HEAD
           else
             bash scripts/wiki-ftp.sh full
           fi
