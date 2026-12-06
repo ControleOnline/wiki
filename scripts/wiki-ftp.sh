@@ -107,7 +107,28 @@ case "${1:-}" in
     check=".wiki-verify"
     rm -rf "$check"; mkdir -p "$check"
     trap 'rm -rf "$check"' EXIT
-    lftp_run "mirror --no-perms --parallel=4 $EXCLUDES \"${remote:-/}\" \"$check\"" >/dev/null
+    after="${3:-}"
+    if [ -n "$after" ]; then
+      # Only the files this deploy sends: each one on the server must still be what <ref> has (or not exist
+      # yet, for new files). Downloading the whole wiki takes hours; "verify <ref>" alone still does that.
+      mapfile -t files < <(git diff --name-only --diff-filter=ACMRT "$ref" "$after" -- "$local_dir/")
+      cmds=""
+      for f in "${files[@]}"; do
+        rel="${f#"$local_dir"/}"
+        protected "$rel" && continue
+        mkdir -p "$check/$(dirname "$rel")"
+        cmds+="get -e \"$remote/$rel\" -o \"$check/$rel\""$'
+'
+      done
+      if [ -n "$cmds" ]; then
+        # A file missing on the server is fine (new file): no fail-exit for these gets.
+        lftp_run "set cmd:fail-exit false"$'
+'"$cmds" >/dev/null 2>&1 || true
+      fi
+      find "$check" -type f -size 0 -delete
+    else
+      lftp_run "mirror --no-perms --parallel=4 $EXCLUDES \"${remote:-/}\" \"$check\"" >/dev/null
+    fi
     declare -A tree=()
     while IFS=$'\t' read -r meta path; do tree["${path#"$local_dir"/}"]="${meta##* }"; done \
       < <(git ls-tree -r "$ref" -- "$local_dir/")
