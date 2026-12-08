@@ -1,0 +1,86 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Ficha/styles.css]] (TemplateStyles). Só administradores editam.
+
+Ficha (infobox) do recurso ou da tela: aplicativo/visão, menu, perfil necessário. Fica à direita no desktop e no topo no celular.
+
+== Exemplo ==
+<pre>
+{{Ficha
+|titulo=Fechar mesa
+|app=POS (garçom)
+|menu=Mesas → mesa
+|perfil=Usuário autorizado a cobrar
+}}
+</pre>
+
+Resultado:
+
+{{Ficha
+|titulo=Fechar mesa
+|app=POS (garçom)
+|menu=Mesas → mesa
+|perfil=Usuário autorizado a cobrar
+}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Ficha do recurso ou da tela.",
+ "format": "block",
+ "params": {
+  "titulo": {
+   "label": "Título",
+   "description": "Padrão: nome da página.",
+   "type": "string",
+   "suggested": true
+  },
+  "imagem": {
+   "label": "Imagem",
+   "description": "Arquivo, sem o prefixo Arquivo:.",
+   "type": "wiki-file-name"
+  },
+  "imagem_alt": {
+   "label": "Texto alternativo",
+   "description": "Descrição da imagem.",
+   "type": "string"
+  },
+  "app": {
+   "label": "Aplicativo / visão",
+   "description": "Ex.: POS, Manager, CRM.",
+   "type": "string",
+   "suggested": true
+  },
+  "menu": {
+   "label": "Menu",
+   "description": "Caminho no menu.",
+   "type": "string",
+   "suggested": true
+  },
+  "perfil": {
+   "label": "Perfil necessário",
+   "description": "Quem pode usar.",
+   "type": "string",
+   "suggested": true
+  },
+  "plataforma": {
+   "label": "Plataforma",
+   "description": "Android, web, etc.",
+   "type": "string"
+  },
+  "atualizado": {
+   "label": "Atualizado em",
+   "description": "Data da última revisão.",
+   "type": "date"
+  }
+ },
+ "paramOrder": [
+  "titulo",
+  "imagem",
+  "imagem_alt",
+  "app",
+  "menu",
+  "perfil",
+  "plataforma",
+  "atualizado"
+ ]
+}
+</templatedata>

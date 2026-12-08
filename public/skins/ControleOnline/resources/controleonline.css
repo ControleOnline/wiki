@@ -523,3 +523,8 @@ body.skin-controleonline a:hover {
 		align-items: flex-start;
 	}
 }
+
+/* The "Disponível em <URL>" line is shown by this skin: a long page URL must wrap, not widen a phone screen. */
+body.skin-controleonline .printfooter {
+	overflow-wrap: anywhere;
+}

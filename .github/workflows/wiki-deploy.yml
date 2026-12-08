@@ -1,13 +1,14 @@
 name: Deploy wiki (FTP)
 
-# Push on master: sends only what changed in public/. Manual run: full upload, simulated by default.
+# Push on master: sends only what changed in public/, then publishes the changed pages/ through the API.
+# Manual run: full upload and every page, simulated by default.
 # Before sending, the server is compared with the repository and the deploy stops if anything there is missing here.
 # Never deletes on the server and never touches LocalSettings.php, uploads, cache or logs
 # (except the one-time line that loads public/settings/site.php, see scripts/wiki-ftp.sh wire).
 on:
   push:
     branches: [master]
-    paths: ['public/**']
+    paths: ['public/**', 'pages/**', 'scripts/wiki-pages.py']
   workflow_dispatch:
     inputs:
       mode:
@@ -79,3 +80,30 @@ jobs:
 
       - name: Load the versioned settings (public/settings/site.php)
         run: bash scripts/wiki-ftp.sh wire
+
+  # Wiki pages kept in the repository (templates of the documentation kit, app-community#1845): pages/ is
+  # published through the API after the files, so the extensions they use are already on the server.
+  pages:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MW_API: ${{ vars.WIKI_API_URL || 'https://ajuda.controleonline.com/api.php' }}
+      MW_USER: ${{ secrets.MEDIAWIKI_USERNAME }}
+      MW_PASS: ${{ secrets.MEDIAWIKI_PASSWORD }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+      EVENT: ${{ github.event_name }}
+      BEFORE: ${{ github.event.before }}
+      AFTER: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish pages/
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            python3 scripts/wiki-pages.py changed "$BEFORE" "$AFTER"
+          else
+            python3 scripts/wiki-pages.py all
+          fi
