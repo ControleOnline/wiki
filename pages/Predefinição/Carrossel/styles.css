@@ -1,0 +1,68 @@
+.co-carousel {
+	margin: 0 0 1.5rem;
+	padding: 0.5rem 1rem 1rem;
+	border: 1px solid rgba(128, 128, 128, 0.35);
+	border-radius: 16px;
+	background: rgba(128, 128, 128, 0.06);
+	max-width: 100%;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+.co-carousel ul.gallery.mw-gallery-slideshow {
+	margin: 0;
+	padding: 0;
+}
+.co-carousel .gallerycaption {
+	font-size: 1.1em;
+	font-weight: bold;
+	padding: 0.5rem 0 0;
+}
+.co-carousel .mw-gallery-slideshow-buttons {
+	opacity: 1;
+	padding: 0.5rem 0;
+}
+.co-carousel .mw-gallery-slideshow-buttons .oo-ui-buttonElement {
+	margin: 0 0.75rem;
+}
+.co-carousel .mw-gallery-slideshow-buttons .oo-ui-buttonElement-button {
+	border: 1px solid #c8ccd1;
+	border-radius: 999px;
+	background-color: #ffffff;
+}
+.co-carousel .mw-gallery-slideshow-img-container img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+.co-carousel .mw-gallery-slideshow-caption {
+	margin: 0.5rem 0 0;
+}
+.co-carousel__pos {
+	display: block;
+	font-size: 0.875em;
+	font-weight: bold;
+	opacity: 0.8;
+}
+.co-carousel .gallerycarousel:focus {
+	outline: 2px solid #1f5fbf;
+	outline-offset: 2px;
+}
+@media print {
+	.co-carousel {
+		border-color: #000000;
+		background: none;
+		overflow: visible;
+	}
+	.co-carousel .gallerycarousel {
+		display: none !important;
+	}
+	.co-carousel li.gallerybox {
+		display: inline-block !important;
+		break-inside: avoid;
+		page-break-inside: avoid;
+		background: none;
+	}
+	.co-carousel li.gallerybox > div {
+		max-width: none;
+	}
+}

@@ -1,0 +1,7 @@
+<templatestyles src="Passos/styles.css" /><div class="co-step" role="listitem">
+<div class="co-step__body">
+{{#if:{{{titulo|}}}|<div class="co-step__title">{{{titulo}}}</div>}}
+<div class="co-step__text">{{{texto|{{{1|}}}}}}</div>
+{{#if:{{{imagem|}}}|<div class="co-step__media">[[Arquivo:{{{imagem}}}|{{{largura|480px}}}|alt={{{alt|{{{titulo|}}}}}}]]</div>}}
+</div>
+</div><noinclude>{{Passo/doc}}[[Categoria:Kit de layout]]</noinclude>

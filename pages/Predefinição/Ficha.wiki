@@ -1,0 +1,9 @@
+<templatestyles src="Ficha/styles.css" /><div class="co-ficha" role="complementary" aria-label="Ficha">
+<div class="co-ficha__title">{{{titulo|{{PAGENAME}}}}}</div>
+{{#if:{{{imagem|}}}|<div class="co-ficha__media">[[Arquivo:{{{imagem}}}|280px|alt={{{imagem_alt|{{{titulo|{{PAGENAME}}}}}}}}]]</div>}}
+{{#if:{{{app|}}}|<div class="co-ficha__row"><div class="co-ficha__key">Aplicativo / visão</div><div class="co-ficha__value">{{{app}}}</div></div>}}
+{{#if:{{{menu|}}}|<div class="co-ficha__row"><div class="co-ficha__key">Menu</div><div class="co-ficha__value">{{{menu}}}</div></div>}}
+{{#if:{{{perfil|}}}|<div class="co-ficha__row"><div class="co-ficha__key">Perfil necessário</div><div class="co-ficha__value">{{{perfil}}}</div></div>}}
+{{#if:{{{plataforma|}}}|<div class="co-ficha__row"><div class="co-ficha__key">Plataforma</div><div class="co-ficha__value">{{{plataforma}}}</div></div>}}
+{{#if:{{{atualizado|}}}|<div class="co-ficha__row"><div class="co-ficha__key">Atualizado em</div><div class="co-ficha__value">{{{atualizado}}}</div></div>}}
+</div><noinclude>{{Ficha/doc}}[[Categoria:Kit de layout]]</noinclude>

@@ -1,0 +1,85 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Carrossel/styles.css]] (TemplateStyles). Só administradores editam.
+
+Carrossel de imagens (galeria <code>mode=slideshow</code> do núcleo do MediaWiki): uma imagem por vez, com setas, posição (1 / N) e legenda. Navega por clique, toque (deslizar) e teclado (setas, com o carrossel em foco). Clicar na imagem abre o visualizador de mídia. Na impressão/PDF, todas as imagens aparecem em grade.
+
+Até 20 imagens: <code>imagem1</code>…<code>imagem20</code>, com <code>alt1</code>… (texto alternativo, obrigatório) e <code>legenda1</code>…. Sem <code>altN</code>, a página entra em [[:Categoria:Páginas com imagem sem texto alternativo]].
+
+== Exemplo ==
+<pre>
+{{Carrossel
+|titulo=Fechar a mesa no POS
+|imagem1=Co-help-pos-1.jpg|alt1=Tela do POS com a lista de mesas|legenda1=1. Escolha a mesa.
+|imagem2=Co-help-pos-2.jpg|alt2=Resumo da conta da mesa|legenda2=2. Confira a conta.
+}}
+</pre>
+
+Resultado:
+
+{{Carrossel
+|titulo=Fechar a mesa no POS
+|imagem1=Co-help-pos-1.jpg|alt1=Tela do POS com a lista de mesas|legenda1=1. Escolha a mesa.
+|imagem2=Co-help-pos-2.jpg|alt2=Resumo da conta da mesa|legenda2=2. Confira a conta.
+}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Carrossel de imagens com legenda e texto alternativo obrigatório.",
+ "format": "block",
+ "params": {
+  "titulo": {
+   "label": "Título",
+   "description": "Título exibido acima do carrossel.",
+   "type": "string",
+   "suggested": true
+  },
+  "imagem1": {
+   "label": "Imagem 1",
+   "description": "Arquivo da imagem 1 (ex.: Co-help-pos-1.jpg). Repita até imagem20.",
+   "type": "wiki-file-name",
+   "required": true,
+   "suggested": true
+  },
+  "alt1": {
+   "label": "Texto alternativo 1",
+   "description": "Descreve a imagem 1 para leitores de tela. Obrigatório.",
+   "type": "string",
+   "required": true,
+   "suggested": true
+  },
+  "legenda1": {
+   "label": "Legenda 1",
+   "description": "Texto exibido junto da imagem 1.",
+   "type": "content",
+   "suggested": true
+  },
+  "imagem2": {
+   "label": "Imagem 2",
+   "description": "Arquivo da imagem 2 (ex.: Co-help-pos-1.jpg). Repita até imagem20.",
+   "type": "wiki-file-name",
+   "suggested": true
+  },
+  "alt2": {
+   "label": "Texto alternativo 2",
+   "description": "Descreve a imagem 2 para leitores de tela. Obrigatório.",
+   "type": "string",
+   "suggested": true
+  },
+  "legenda2": {
+   "label": "Legenda 2",
+   "description": "Texto exibido junto da imagem 2.",
+   "type": "content",
+   "suggested": true
+  }
+ },
+ "paramOrder": [
+  "titulo",
+  "imagem1",
+  "alt1",
+  "legenda1",
+  "imagem2",
+  "alt2",
+  "legenda2"
+ ]
+}
+</templatedata>

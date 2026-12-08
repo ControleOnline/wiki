@@ -8,6 +8,20 @@ if (!defined('MEDIAWIKI')) {
     exit;
 }
 
+// Documentation layout kit (app-community#1845): templates {{Hero}}, {{Cards}}/{{Card}}, {{Callout}},
+// {{Passos}}/{{Passo}}, {{Abas}}, {{Ficha}} and {{Botao}}, kept in pages/ and published by the deploy.
+// ParserFunctions (optional parameters) and TemplateData (documentation) ship with MediaWiki;
+// TemplateStyles REL1_40 (CSS per template, with its css-sanitizer in its own vendor/) and
+// TabberNeue 2.7.4 (the last line that runs on MediaWiki 1.39/1.40) live in extensions/.
+wfLoadExtension( 'ParserFunctions' );
+// {{#pos:}} in {{Card}} and {{Botao}} tells a URL from a wiki page.
+$wgPFEnableStringFunctions = true;
+wfLoadExtension( 'TemplateData' );
+wfLoadExtension( 'TemplateStyles' );
+wfLoadExtension( 'TabberNeue' );
+// Selecting a tab does not rewrite the page URL.
+$wgTabberNeueUpdateLocationOnTabChange = false;
+
 // Friendly URLs: /wiki/Página instead of /index.php?title=Página (rewrite in public/.htaccess).
 // Old /index.php?title=... links keep working.
 $wgArticlePath = '/wiki/$1';
@@ -62,3 +76,40 @@ $wgHooks['BeforePageDisplay'][] = static function ( $out ) {
 		$out->addModules( [ 'ext.mermaid.controleonline' ] );
 	}
 };
+
+// Image carousels and galleries ({{Carrossel}}, {{Galeria}}): core <gallery mode="slideshow|packed">,
+// enlarged with MultimediaViewer (bundled with MediaWiki). The carousel gets position, button labels,
+// arrow keys and swipe from gallery/gallery.js, loaded only on pages with a slideshow gallery.
+wfLoadExtension( 'MultimediaViewer' );
+$wgResourceModules['ext.gallery.controleonline'] = [
+	'localBasePath' => __DIR__ . '/gallery',
+	'remoteBasePath' => $wgScriptPath . '/settings/gallery',
+	'scripts' => [ 'gallery.js' ],
+	'dependencies' => [ 'mediawiki.page.gallery.slideshow' ],
+	'targets' => [ 'desktop', 'mobile' ],
+];
+$wgHooks['BeforePageDisplay'][] = static function ( $out ) {
+	if ( in_array( 'mediawiki.page.gallery.slideshow', $out->getModules(), true ) ) {
+		$out->addModules( [ 'ext.gallery.controleonline' ] );
+	}
+};
+
+// "Baixar PDF" on every content page (app-community#1846): own extension PdfExport
+// (github.com/ControleOnline/mediawiki-extension-PdfExport). The reader's browser prints the page
+// as PDF, so Mermaid diagrams and galleries are included; shortcut: ?action=pdf.
+wfLoadExtension( 'PdfExport' );
+// The skin hides the toolbar on phones: also a button at the top of the content (skin CSS shows it
+// only on small screens).
+$wgPdfExportContentButton = true;
+// The skin logo is white (made for the dark header): dark on paper.
+$wgPdfExportLogoInvert = true;
+// ControleOnline skin: header, toolbar, drawer, hero (title goes in the PDF header) and footer.
+$wgPdfExportHideSelectors = [ '.co-header', '.co-toolbar', '.co-drawer', '.co-menu-toggle', '.co-hero', '.co-footer' ];
+// Dark skin: its containers print as white paper with black text.
+$wgPdfExportPaperSelectors = [ '.co-app', '.co-shell', '.co-content', '.co-article' ];
+// Documentation kit blocks are never split across two pages.
+$wgPdfExportAvoidBreakSelectors = [ '.co-card', '.co-callout', '.co-step', '.co-ficha', '.co-hero-block', '.co-carousel li.gallerybox', '.co-gallery li.gallerybox' ];
+
+// Style guide (app-community#1847): Ajuda:Guia de estilo creates new pages from Predefinição:Modelo de
+// artigo with an <inputbox type=create>. InputBox ships with MediaWiki.
+wfLoadExtension( 'InputBox' );
