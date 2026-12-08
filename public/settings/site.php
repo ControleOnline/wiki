@@ -12,3 +12,34 @@ if (!defined('MEDIAWIKI')) {
 // Old /index.php?title=... links keep working.
 $wgArticlePath = '/wiki/$1';
 $wgUsePathInfo = true;
+
+// Mermaid diagrams (app-community#1843): {{#mermaid:...}} rendered in the browser (mermaid.js through
+// ResourceLoader), so it needs no Node on the server. Version 6.0.2 runs on MediaWiki 1.39+ and fixes
+// 5.0.x drawing only the first of several diagrams on a page.
+wfLoadExtension( 'Mermaid' );
+// "neutral": grey lines and dark text, sharp in print/PDF. The extension reads this through the main
+// config, which looks up the "wg" name, so both names are set.
+$mermaidgDefaultTheme = 'neutral';
+$wgmermaidgDefaultTheme = 'neutral';
+
+// Diagram card (works on every skin and in print) and a readable message for a diagram with a syntax
+// error, instead of an empty block: settings/mermaid/. Loaded only on pages that have a diagram.
+$wgResourceModules['ext.mermaid.controleonline.styles'] = [
+	'localBasePath' => __DIR__ . '/mermaid',
+	'remoteBasePath' => $wgScriptPath . '/settings/mermaid',
+	'styles' => [ 'mermaid.css' ],
+	'targets' => [ 'desktop', 'mobile' ],
+];
+$wgResourceModules['ext.mermaid.controleonline'] = [
+	'localBasePath' => __DIR__ . '/mermaid',
+	'remoteBasePath' => $wgScriptPath . '/settings/mermaid',
+	'scripts' => [ 'mermaid.js' ],
+	'dependencies' => [ 'ext.mermaid' ],
+	'targets' => [ 'desktop', 'mobile' ],
+];
+$wgHooks['BeforePageDisplay'][] = static function ( $out ) {
+	if ( in_array( 'ext.mermaid', $out->getModules(), true ) ) {
+		$out->addModuleStyles( [ 'ext.mermaid.controleonline.styles' ] );
+		$out->addModules( [ 'ext.mermaid.controleonline' ] );
+	}
+};
