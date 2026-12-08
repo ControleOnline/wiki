@@ -1,0 +1,12 @@
+{
+	"@metadata": {
+		"authors": [
+			"Controle Online"
+		]
+	},
+	"pdfexport-desc": "{{desc|name=PdfExport|url=https://github.com/ControleOnline/mediawiki-extension-PdfExport}}",
+	"pdfexport-button": "Label of the link that opens the page with action=pdf.",
+	"pdfexport-button-tooltip": "Tooltip of the {{msg-mw|pdfexport-button}} link.",
+	"pdfexport-footer": "Footer printed at the end of the PDF.\n\nParameters:\n* $1 - canonical URL of the page\n* $2 - date of the export",
+	"pdf": "Name of the action=pdf (shown in action lists)."
+}

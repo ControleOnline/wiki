@@ -73,3 +73,7 @@ Variável `WIKI_FTP_DIR` (Settings → Secrets and variables → Actions → Var
 Use `{{Carrossel}}` (uma imagem por vez) e `{{Galeria}}` (grade com a mesma altura), predefinições em `pages/Predefinição/`. As duas usam a `<gallery>` do núcleo (`mode=slideshow` e `mode=packed`), sem extensão de terceiros, e ganham estilo só por TemplateStyles. Clicar na imagem abre o MultimediaViewer, que já vem com o MediaWiki e é carregado em `public/settings/site.php`. O carrossel recebe de `public/settings/gallery/gallery.js` a posição (1 / N), o rótulo das setas, a navegação pelas setas do teclado e o deslizar no celular. Na impressão/PDF, o carrossel vira uma grade com todas as imagens.
 
 Toda imagem tem `altN` (texto alternativo). Sem ele, a página entra na categoria oculta *Páginas com imagem sem texto alternativo*.
+
+## Baixar PDF
+
+Toda página de conteúdo mostra "Baixar PDF". A extensão própria [PdfExport](https://github.com/ControleOnline/mediawiki-extension-PdfExport) fica em `public/extensions/PdfExport`, copiada da tag ou commit do repositório dela, e não deve ser editada aqui. O navegador imprime a página sem menus, como PDF, com imagens, galerias e diagramas Mermaid. Para linkar direto use `index.php?title=Página&action=pdf`. As opções ficam no fim de `public/settings/site.php`: seletores da skin, logo invertido e blocos que não podem quebrar. Para atualizar a extensão, copie de novo os arquivos de uma nova tag do repositório dela.

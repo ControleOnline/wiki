@@ -1,0 +1,120 @@
+/* Header and footer of the printed page: hidden on screen. */
+.pdfexport-print-only {
+	display: none;
+}
+
+/* Optional button at the top of the content ($wgPdfExportContentButton). */
+.pdfexport-content-button {
+	display: flex;
+	justify-content: flex-end;
+	margin: 0 0 0.75em;
+}
+
+.pdfexport-content-button a {
+	display: inline-block;
+	padding: 0.35em 0.9em;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+@media print {
+	.pdfexport-content-button {
+		display: none;
+	}
+
+	.pdfexport-print-only {
+		display: block;
+	}
+
+	.pdfexport-header {
+		display: flex;
+		align-items: center;
+		gap: 12pt;
+		margin: 0 0 14pt;
+		padding: 0 0 8pt;
+		border-bottom: 1pt solid #000;
+	}
+
+	.pdfexport-logo {
+		max-height: 36pt;
+		max-width: 160pt;
+		width: auto;
+		height: auto;
+	}
+
+	.pdfexport-header--invert .pdfexport-logo {
+		filter: invert( 1 );
+	}
+
+	.pdfexport-site {
+		font-size: 9pt;
+		color: #333;
+	}
+
+	.pdfexport-title {
+		font-size: 18pt;
+		font-weight: bold;
+		line-height: 1.2;
+		color: #000;
+	}
+
+	.pdfexport-footer {
+		margin: 18pt 0 0;
+		padding: 6pt 0 0;
+		border-top: 1pt solid #000;
+		font-size: 8pt;
+		color: #333;
+		overflow-wrap: anywhere;
+	}
+
+	/* Readable headings and links on white paper, whatever the skin's screen colors. */
+	html body #content h1,
+	html body #content h2,
+	html body #content h3,
+	html body #content h4,
+	html body #content h5,
+	html body #content h6 {
+		color: #000;
+	}
+
+	html body .mw-parser-output a {
+		color: #0645ad;
+	}
+
+	/* External links keep their address on paper. */
+	.mw-parser-output a.external.text::after,
+	.mw-parser-output a.external.autonumber::after {
+		content: ' (' attr( href ) ')';
+		overflow-wrap: anywhere;
+	}
+
+	.mw-parser-output a.external.text[ href^='//' ]::after,
+	.mw-parser-output a.external.autonumber[ href^='//' ]::after {
+		content: ' (https:' attr( href ) ')';
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		break-after: avoid;
+		page-break-after: avoid;
+	}
+
+	/* Slideshow galleries: every image on paper, not only the current one. */
+	ul.mw-gallery-slideshow .gallerycarousel {
+		display: none !important;
+	}
+
+	ul.mw-gallery-slideshow li.gallerybox {
+		display: inline-block !important;
+	}
+
+	ul.mw-gallery-slideshow li.gallerybox > div {
+		max-width: none;
+	}
+}

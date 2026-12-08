@@ -1,0 +1,119 @@
+{
+	"name": "PdfExport",
+	"version": "1.0.0",
+	"author": [
+		"Controle Online"
+	],
+	"url": "https://github.com/ControleOnline/mediawiki-extension-PdfExport",
+	"descriptionmsg": "pdfexport-desc",
+	"license-name": "GPL-2.0-or-later",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.40.0"
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\PdfExport\\": "src/"
+	},
+	"MessagesDirs": {
+		"PdfExport": [
+			"i18n"
+		]
+	},
+	"Actions": {
+		"pdf": "MediaWiki\\Extension\\PdfExport\\PdfAction"
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Extension\\PdfExport\\Hooks"
+		}
+	},
+	"Hooks": {
+		"BeforePageDisplay": "main",
+		"SidebarBeforeOutput": "main",
+		"SkinTemplateNavigation::Universal": "main"
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "resources",
+		"remoteExtPath": "PdfExport/resources"
+	},
+	"ResourceModules": {
+		"ext.pdfExport.styles": {
+			"styles": [
+				"ext.pdfExport.styles.css"
+			]
+		},
+		"ext.pdfExport.print": {
+			"scripts": [
+				"ext.pdfExport.print.js"
+			]
+		}
+	},
+	"config": {
+		"PdfExportLogo": {
+			"value": null,
+			"description": "Logo URL for the printed header. null uses the wiki logo ($wgLogos 1x, then icon)."
+		},
+		"PdfExportLogoInvert": {
+			"value": false,
+			"description": "Invert the logo colors on paper (for a white logo made for a dark header)."
+		},
+		"PdfExportHideSelectors": {
+			"value": [
+				"#mw-navigation",
+				"#mw-head",
+				"#mw-panel",
+				"#footer",
+				".mw-footer",
+				".mw-jump-link",
+				".vector-header-container",
+				".vector-sticky-header",
+				".vector-page-toolbar",
+				".vector-page-titlebar-toc",
+				".vector-column-start",
+				".vector-column-end",
+				".header-container",
+				".page-actions-menu",
+				".minerva-footer",
+				"#siteNotice",
+				"#catlinks",
+				".mw-indicators",
+				".mw-editsection",
+				".firstHeading",
+				"#firstHeading"
+			],
+			"description": "CSS selectors hidden on paper: skin menus, toolbars, footers and buttons. Add the selectors of a custom skin in LocalSettings."
+		},
+		"PdfExportPaperSelectors": {
+			"value": [
+				"html",
+				"body",
+				".mw-page-container",
+				".mw-body",
+				"#content",
+				".mw-body-content"
+			],
+			"description": "CSS selectors printed as white paper with black text (dark skins). Add the containers of a custom skin in LocalSettings."
+		},
+		"PdfExportAvoidBreakSelectors": {
+			"value": [
+				"figure",
+				".thumb",
+				"li.gallerybox",
+				".ext-mermaid",
+				"pre",
+				"blockquote",
+				"tr",
+				"img"
+			],
+			"description": "CSS selectors that are never split across two pages (cards, steps, callouts, diagrams). Add the classes of the wiki's templates in LocalSettings."
+		},
+		"PdfExportContentButton": {
+			"value": false,
+			"description": "Also show a \"Download PDF\" button at the top of the page content, for skins that hide the page tabs (for example on small screens)."
+		}
+	},
+	"ConfigRegistry": {
+		"pdfexport": "GlobalVarConfig::newInstance"
+	},
+	"manifest_version": 2
+}
