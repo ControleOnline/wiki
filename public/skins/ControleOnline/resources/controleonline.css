@@ -528,3 +528,11 @@ body.skin-controleonline a:hover {
 body.skin-controleonline .printfooter {
 	overflow-wrap: anywhere;
 }
+
+/* "Baixar PDF" (PdfExport): on wide screens it is in the toolbar; the copy at the top of the content
+   is for phones, where this skin hides the toolbar. */
+@media (min-width: 981px) {
+	body.skin-controleonline .pdfexport-content-button {
+		display: none;
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"@metadata": {
+		"authors": [
+			"Controle Online"
+		]
+	},
+	"pdfexport-desc": "Adds a \"Download PDF\" link to content pages: the browser prints the page, without the skin menus, as a PDF",
+	"pdfexport-button": "Download PDF",
+	"pdfexport-button-tooltip": "Save this page as PDF (opens the print dialog)",
+	"pdfexport-footer": "Source: $1 — generated on $2",
+	"pdf": "Download PDF"
+}
