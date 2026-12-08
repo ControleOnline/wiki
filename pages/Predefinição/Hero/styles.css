@@ -1,0 +1,46 @@
+.co-hero-block {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.25rem;
+	margin: 0 0 1.5rem;
+	padding: 1.5rem;
+	border: 1px solid rgba(128, 128, 128, 0.35);
+	border-radius: 20px;
+	background: linear-gradient(135deg, rgba(31, 95, 191, 0.2), rgba(128, 128, 128, 0.06));
+	color: inherit;
+}
+.co-hero-block__text {
+	flex: 1 1 260px;
+	min-width: 0;
+}
+.co-hero-block__title {
+	margin: 0;
+	font-size: 1.9em;
+	font-weight: 700;
+	line-height: 1.2;
+}
+.co-hero-block__subtitle {
+	margin-top: 0.5rem;
+	color: inherit;
+	font-size: 1.1em;
+}
+.co-hero-block__action {
+	margin-top: 1rem;
+}
+.co-hero-block__media {
+	flex: 0 1 360px;
+	max-width: 100%;
+}
+.co-hero-block__media img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 12px;
+}
+@media print {
+	.co-hero-block {
+		break-inside: avoid;
+		page-break-inside: avoid;
+		background: none;
+	}
+}

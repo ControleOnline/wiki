@@ -1,0 +1,36 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Passos/styles.css]] (TemplateStyles). Só administradores editam.
+
+Passo a passo numerado. O conteúdo é uma sequência de [[Predefinição:Passo|Passo]]; a numeração é automática.
+
+== Exemplo ==
+<pre>
+{{Passos|
+{{Passo|titulo=Abra a mesa|texto=Entre na mesa que será encerrada.}}
+{{Passo|titulo=Cobre o saldo|texto=Toque em '''Cobrar saldo'''.}}
+{{Passo|titulo=Feche a mesa|texto=Toque em '''Fechar mesa''' e confirme.}}
+}}
+</pre>
+
+Resultado:
+
+{{Passos|
+{{Passo|titulo=Abra a mesa|texto=Entre na mesa que será encerrada.}}
+{{Passo|titulo=Cobre o saldo|texto=Toque em '''Cobrar saldo'''.}}
+{{Passo|titulo=Feche a mesa|texto=Toque em '''Fechar mesa''' e confirme.}}
+}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Lista numerada de {{Passo}}.",
+ "format": "block",
+ "params": {
+  "1": {
+   "label": "Passos",
+   "description": "Uma ou mais predefinições {{Passo}}.",
+   "type": "content",
+   "required": true
+  }
+ }
+}
+</templatedata>
