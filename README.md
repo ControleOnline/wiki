@@ -77,3 +77,7 @@ Toda imagem tem `altN` (texto alternativo). Sem ele, a página entra na categori
 ## Baixar PDF
 
 Toda página de conteúdo mostra "Baixar PDF". A extensão própria [PdfExport](https://github.com/ControleOnline/mediawiki-extension-PdfExport) fica em `public/extensions/PdfExport`, copiada da tag ou commit do repositório dela, e não deve ser editada aqui. O navegador imprime a página sem menus, como PDF, com imagens, galerias e diagramas Mermaid. Para linkar direto use `index.php?title=Página&action=pdf`. As opções ficam no fim de `public/settings/site.php`: seletores da skin, logo invertido e blocos que não podem quebrar. Para atualizar a extensão, copie de novo os arquivos de uma nova tag do repositório dela.
+
+## Guia de estilo
+
+[`Ajuda:Guia de estilo`](https://ajuda.controleonline.com/wiki/Ajuda:Guia_de_estilo) é a referência viva da documentação. Tem o código e o resultado de cada componente, as regras de UX e o checklist de revisão. É a fonte citada pela skin de layout rico dos agentes, no `agents-mcp`. Para criar uma página nova com o `Predefinição:Modelo de artigo`, use a caixa do guia (InputBox, que já vem com o MediaWiki). A Home linka as duas páginas na "Área de editores". As duas ficam versionadas em `pages/` e são protegidas para administradores, como as páginas em `Predefinição:` e `Ajuda:`.
