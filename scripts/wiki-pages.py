@@ -62,15 +62,17 @@ class Api:
         return set(self.call({'action': 'query', 'meta': 'userinfo', 'uiprop': 'rights'})['query']['userinfo'].get('rights', []))
 
 
+def git_names(*args):
+    # -z: raw UTF-8 names (titles like "Predefinição:..."), never C-quoted.
+    out = subprocess.run(['git', 'diff', '-z', '--name-only', *args, '--', ROOT + '/'],
+                         capture_output=True, check=True).stdout.decode('utf-8')
+    return [f for f in out.split('\0') if f]
+
+
 def changed_files(before, after):
-    out = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=ACMRT', before, after, '--', ROOT + '/'],
-                         capture_output=True, text=True, check=True).stdout
-    removed = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=D', before, after, '--', ROOT + '/'],
-                             capture_output=True, text=True, check=True).stdout
-    for f in removed.split('\n'):
-        if f:
-            print(f'removed in git, kept on the wiki (delete by hand if needed): {title_of(f)}')
-    return [f for f in out.split('\n') if f]
+    for f in git_names('--diff-filter=D', before, after):
+        print(f'removed in git, kept on the wiki (delete by hand if needed): {title_of(f)}')
+    return git_names('--diff-filter=ACMRT', before, after)
 
 
 def all_files():
