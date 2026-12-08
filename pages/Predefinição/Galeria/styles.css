@@ -1,0 +1,38 @@
+.co-gallery {
+	margin: 0 0 1.5rem;
+	max-width: 100%;
+	overflow: hidden;
+}
+.co-gallery ul.gallery {
+	margin: 0;
+	padding: 0;
+}
+.co-gallery .gallerycaption {
+	font-size: 1.1em;
+	text-align: left;
+	padding: 0 0 0.5rem;
+}
+.co-gallery li.gallerybox {
+	margin: 0 0.5rem 0.75rem 0;
+}
+.co-gallery li.gallerybox div.thumb {
+	border-radius: 8px;
+	overflow: hidden;
+}
+.co-gallery li.gallerybox div.thumb img {
+	max-width: 100%;
+	height: auto;
+}
+.co-gallery .gallerytext {
+	font-size: 0.875em;
+	text-align: left;
+}
+@media print {
+	.co-gallery {
+		overflow: visible;
+	}
+	.co-gallery li.gallerybox {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+}

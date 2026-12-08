@@ -1,0 +1,22 @@
+<templatestyles src="Carrossel/styles.css" /><div class="co-carousel">{{#tag:gallery|
+{{#if:{{{imagem1|}}}|{{{imagem1}}}{{!}}alt={{{alt1|{{{legenda1|{{{imagem1}}}}}}}}}{{!}}{{{legenda1|}}}}}
+{{#if:{{{imagem2|}}}|{{{imagem2}}}{{!}}alt={{{alt2|{{{legenda2|{{{imagem2}}}}}}}}}{{!}}{{{legenda2|}}}}}
+{{#if:{{{imagem3|}}}|{{{imagem3}}}{{!}}alt={{{alt3|{{{legenda3|{{{imagem3}}}}}}}}}{{!}}{{{legenda3|}}}}}
+{{#if:{{{imagem4|}}}|{{{imagem4}}}{{!}}alt={{{alt4|{{{legenda4|{{{imagem4}}}}}}}}}{{!}}{{{legenda4|}}}}}
+{{#if:{{{imagem5|}}}|{{{imagem5}}}{{!}}alt={{{alt5|{{{legenda5|{{{imagem5}}}}}}}}}{{!}}{{{legenda5|}}}}}
+{{#if:{{{imagem6|}}}|{{{imagem6}}}{{!}}alt={{{alt6|{{{legenda6|{{{imagem6}}}}}}}}}{{!}}{{{legenda6|}}}}}
+{{#if:{{{imagem7|}}}|{{{imagem7}}}{{!}}alt={{{alt7|{{{legenda7|{{{imagem7}}}}}}}}}{{!}}{{{legenda7|}}}}}
+{{#if:{{{imagem8|}}}|{{{imagem8}}}{{!}}alt={{{alt8|{{{legenda8|{{{imagem8}}}}}}}}}{{!}}{{{legenda8|}}}}}
+{{#if:{{{imagem9|}}}|{{{imagem9}}}{{!}}alt={{{alt9|{{{legenda9|{{{imagem9}}}}}}}}}{{!}}{{{legenda9|}}}}}
+{{#if:{{{imagem10|}}}|{{{imagem10}}}{{!}}alt={{{alt10|{{{legenda10|{{{imagem10}}}}}}}}}{{!}}{{{legenda10|}}}}}
+{{#if:{{{imagem11|}}}|{{{imagem11}}}{{!}}alt={{{alt11|{{{legenda11|{{{imagem11}}}}}}}}}{{!}}{{{legenda11|}}}}}
+{{#if:{{{imagem12|}}}|{{{imagem12}}}{{!}}alt={{{alt12|{{{legenda12|{{{imagem12}}}}}}}}}{{!}}{{{legenda12|}}}}}
+{{#if:{{{imagem13|}}}|{{{imagem13}}}{{!}}alt={{{alt13|{{{legenda13|{{{imagem13}}}}}}}}}{{!}}{{{legenda13|}}}}}
+{{#if:{{{imagem14|}}}|{{{imagem14}}}{{!}}alt={{{alt14|{{{legenda14|{{{imagem14}}}}}}}}}{{!}}{{{legenda14|}}}}}
+{{#if:{{{imagem15|}}}|{{{imagem15}}}{{!}}alt={{{alt15|{{{legenda15|{{{imagem15}}}}}}}}}{{!}}{{{legenda15|}}}}}
+{{#if:{{{imagem16|}}}|{{{imagem16}}}{{!}}alt={{{alt16|{{{legenda16|{{{imagem16}}}}}}}}}{{!}}{{{legenda16|}}}}}
+{{#if:{{{imagem17|}}}|{{{imagem17}}}{{!}}alt={{{alt17|{{{legenda17|{{{imagem17}}}}}}}}}{{!}}{{{legenda17|}}}}}
+{{#if:{{{imagem18|}}}|{{{imagem18}}}{{!}}alt={{{alt18|{{{legenda18|{{{imagem18}}}}}}}}}{{!}}{{{legenda18|}}}}}
+{{#if:{{{imagem19|}}}|{{{imagem19}}}{{!}}alt={{{alt19|{{{legenda19|{{{imagem19}}}}}}}}}{{!}}{{{legenda19|}}}}}
+{{#if:{{{imagem20|}}}|{{{imagem20}}}{{!}}alt={{{alt20|{{{legenda20|{{{imagem20}}}}}}}}}{{!}}{{{legenda20|}}}}}
+|mode=slideshow|widths=320|heights=240|caption={{{titulo|}}}}}</div>{{#if:{{#if:{{{imagem1|}}}|{{#if:{{{alt1|}}}||x}}}}{{#if:{{{imagem2|}}}|{{#if:{{{alt2|}}}||x}}}}{{#if:{{{imagem3|}}}|{{#if:{{{alt3|}}}||x}}}}{{#if:{{{imagem4|}}}|{{#if:{{{alt4|}}}||x}}}}{{#if:{{{imagem5|}}}|{{#if:{{{alt5|}}}||x}}}}{{#if:{{{imagem6|}}}|{{#if:{{{alt6|}}}||x}}}}{{#if:{{{imagem7|}}}|{{#if:{{{alt7|}}}||x}}}}{{#if:{{{imagem8|}}}|{{#if:{{{alt8|}}}||x}}}}{{#if:{{{imagem9|}}}|{{#if:{{{alt9|}}}||x}}}}{{#if:{{{imagem10|}}}|{{#if:{{{alt10|}}}||x}}}}{{#if:{{{imagem11|}}}|{{#if:{{{alt11|}}}||x}}}}{{#if:{{{imagem12|}}}|{{#if:{{{alt12|}}}||x}}}}{{#if:{{{imagem13|}}}|{{#if:{{{alt13|}}}||x}}}}{{#if:{{{imagem14|}}}|{{#if:{{{alt14|}}}||x}}}}{{#if:{{{imagem15|}}}|{{#if:{{{alt15|}}}||x}}}}{{#if:{{{imagem16|}}}|{{#if:{{{alt16|}}}||x}}}}{{#if:{{{imagem17|}}}|{{#if:{{{alt17|}}}||x}}}}{{#if:{{{imagem18|}}}|{{#if:{{{alt18|}}}||x}}}}{{#if:{{{imagem19|}}}|{{#if:{{{alt19|}}}||x}}}}{{#if:{{{imagem20|}}}|{{#if:{{{alt20|}}}||x}}}}|{{#switch:{{NAMESPACE}}|Predefinição|Template=|#default=[[Categoria:Páginas com imagem sem texto alternativo]]}}}}<noinclude>{{Carrossel/doc}}[[Categoria:Kit de layout]]</noinclude>

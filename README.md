@@ -28,3 +28,9 @@ As páginas ficam em `/wiki/Página`. Os links antigos `/index.php?title=Página
 | `FTP_PORT` | porta (opcional, padrão 21) |
 
 Variável `WIKI_FTP_DIR` (Settings → Secrets and variables → Actions → Variables): pasta da wiki no FTP, a que tem o `LocalSettings.php` (ex.: `/public_html`). Os workflows se recusam a rodar se não encontrarem o `LocalSettings.php` nela, para nunca enviar ou baixar a pasta errada.
+
+## Carrosséis e galerias de imagens
+
+Use `{{Carrossel}}` (uma imagem por vez) e `{{Galeria}}` (grade com a mesma altura), predefinições em `pages/Predefinição/`. As duas usam a `<gallery>` do núcleo (`mode=slideshow` e `mode=packed`), sem extensão de terceiros, e ganham estilo só por TemplateStyles. Clicar na imagem abre o MultimediaViewer, que já vem com o MediaWiki e é carregado em `public/settings/site.php`. O carrossel recebe de `public/settings/gallery/gallery.js` a posição (1 / N), o rótulo das setas, a navegação pelas setas do teclado e o deslizar no celular. Na impressão/PDF, o carrossel vira uma grade com todas as imagens.
+
+Toda imagem tem `altN` (texto alternativo). Sem ele, a página entra na categoria oculta *Páginas com imagem sem texto alternativo*.
