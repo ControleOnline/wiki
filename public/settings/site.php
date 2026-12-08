@@ -76,3 +76,20 @@ $wgHooks['BeforePageDisplay'][] = static function ( $out ) {
 		$out->addModules( [ 'ext.mermaid.controleonline' ] );
 	}
 };
+
+// Image carousels and galleries ({{Carrossel}}, {{Galeria}}): core <gallery mode="slideshow|packed">,
+// enlarged with MultimediaViewer (bundled with MediaWiki). The carousel gets position, button labels,
+// arrow keys and swipe from gallery/gallery.js, loaded only on pages with a slideshow gallery.
+wfLoadExtension( 'MultimediaViewer' );
+$wgResourceModules['ext.gallery.controleonline'] = [
+	'localBasePath' => __DIR__ . '/gallery',
+	'remoteBasePath' => $wgScriptPath . '/settings/gallery',
+	'scripts' => [ 'gallery.js' ],
+	'dependencies' => [ 'mediawiki.page.gallery.slideshow' ],
+	'targets' => [ 'desktop', 'mobile' ],
+];
+$wgHooks['BeforePageDisplay'][] = static function ( $out ) {
+	if ( in_array( 'mediawiki.page.gallery.slideshow', $out->getModules(), true ) ) {
+		$out->addModules( [ 'ext.gallery.controleonline' ] );
+	}
+};
