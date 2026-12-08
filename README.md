@@ -28,3 +28,7 @@ As páginas ficam em `/wiki/Página`. Os links antigos `/index.php?title=Página
 | `FTP_PORT` | porta (opcional, padrão 21) |
 
 Variável `WIKI_FTP_DIR` (Settings → Secrets and variables → Actions → Variables): pasta da wiki no FTP, a que tem o `LocalSettings.php` (ex.: `/public_html`). Os workflows se recusam a rodar se não encontrarem o `LocalSettings.php` nela, para nunca enviar ou baixar a pasta errada.
+
+## Baixar PDF
+
+Toda página de conteúdo mostra "Baixar PDF". A extensão própria [PdfExport](https://github.com/ControleOnline/mediawiki-extension-PdfExport) fica em `public/extensions/PdfExport`, copiada da tag ou commit do repositório dela, e não deve ser editada aqui. O navegador imprime a página sem menus, como PDF, com imagens, galerias e diagramas Mermaid. Para linkar direto use `index.php?title=Página&action=pdf`. As opções ficam no fim de `public/settings/site.php`: seletores da skin, logo invertido e blocos que não podem quebrar. Para atualizar a extensão, copie de novo os arquivos de uma nova tag do repositório dela.
