@@ -22,6 +22,25 @@ wfLoadExtension( 'Mermaid' );
 $mermaidgDefaultTheme = 'neutral';
 $wgmermaidgDefaultTheme = 'neutral';
 
+// Security: the extension starts mermaid.js with securityLevel "loose", which lets any editor put
+// "click ... call fn()" in a diagram and run JavaScript in the reader's browser. Every diagram is
+// forced to "strict" (and a securityLevel= parameter written on the page is dropped). Registered
+// after the extensions are loaded, so this function hook replaces the one Mermaid registers.
+$wgExtensionFunctions[] = static function () {
+	\MediaWiki\MediaWikiServices::getInstance()->getHookContainer()->register(
+		'ParserFirstCallInit',
+		static function ( $parser ) {
+			$parser->setFunctionHook( 'mermaid', static function ( $parser, ...$params ) {
+				$params = array_values( array_filter( $params, static function ( $param ) {
+					return !preg_match( '/^\s*securityLevel\s*=/i', (string)$param );
+				} ) );
+				$params[] = 'securityLevel=strict';
+				return \Mermaid\MermaidParserFunction::onParserFunction( $parser, ...$params );
+			} );
+		}
+	);
+};
+
 // Diagram card (works on every skin and in print) and a readable message for a diagram with a syntax
 // error, instead of an empty block: settings/mermaid/. Loaded only on pages that have a diagram.
 $wgResourceModules['ext.mermaid.controleonline.styles'] = [
