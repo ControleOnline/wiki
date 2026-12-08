@@ -1,0 +1,63 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Callout/styles.css]] (TemplateStyles). Só administradores editam.
+
+Destaque com ícone e rótulo em texto (não depende só da cor). Tipos: <code>nota</code>, <code>dica</code>, <code>atencao</code>, <code>perigo</code>. Use com parcimônia.
+
+== Exemplo ==
+<pre>
+{{Callout|tipo=nota|Este fluxo cobre o fechamento no POS.}}
+{{Callout|tipo=dica|Confira o total antes de cobrar.}}
+{{Callout|tipo=atencao|titulo=Antes de fechar|A mesa precisa estar Pronta.}}
+{{Callout|tipo=perigo|Fechar a mesa não pode ser desfeito.}}
+</pre>
+
+Resultado:
+
+{{Callout|tipo=nota|Este fluxo cobre o fechamento no POS.}}
+{{Callout|tipo=dica|Confira o total antes de cobrar.}}
+{{Callout|tipo=atencao|titulo=Antes de fechar|A mesa precisa estar Pronta.}}
+{{Callout|tipo=perigo|Fechar a mesa não pode ser desfeito.}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Destaque: nota, dica, atenção ou perigo.",
+ "format": "inline",
+ "params": {
+  "tipo": {
+   "label": "Tipo",
+   "description": "nota, dica, atencao ou perigo.",
+   "type": "string",
+   "default": "nota",
+   "suggestedvalues": [
+    "nota",
+    "dica",
+    "atencao",
+    "perigo"
+   ],
+   "suggested": true
+  },
+  "titulo": {
+   "label": "Título",
+   "description": "Substitui o rótulo padrão do tipo.",
+   "type": "string"
+  },
+  "1": {
+   "label": "Texto",
+   "description": "Conteúdo do destaque (ou use texto=).",
+   "type": "content",
+   "required": true
+  },
+  "texto": {
+   "label": "Texto (nomeado)",
+   "description": "Alternativa ao parâmetro 1, útil quando o texto tem '='.",
+   "type": "content"
+  }
+ },
+ "paramOrder": [
+  "tipo",
+  "titulo",
+  "1",
+  "texto"
+ ]
+}
+</templatedata>

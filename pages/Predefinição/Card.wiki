@@ -1,0 +1,4 @@
+<templatestyles src="Cards/styles.css" /><div class="co-card">
+<div class="co-card__head">{{#if:{{{icone|}}}|<span class="co-card__icon" aria-hidden="true">{{{icone}}}</span>}}<span class="co-card__title">{{#if:{{{link|}}}|{{#if:{{#pos:{{{link}}}|://}}|[{{{link}}} {{{titulo|}}}]|[[{{{link}}}|{{{titulo|}}}]]}}|{{{titulo|}}}}}</span></div>
+<div class="co-card__text">{{{texto|}}}</div>
+</div><noinclude>{{Card/doc}}[[Categoria:Kit de layout]]</noinclude>

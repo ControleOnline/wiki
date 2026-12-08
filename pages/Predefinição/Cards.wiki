@@ -1,0 +1,3 @@
+<templatestyles src="Cards/styles.css" /><div class="co-cards">
+{{{1|}}}
+</div><noinclude>{{Cards/doc}}[[Categoria:Kit de layout]]</noinclude>

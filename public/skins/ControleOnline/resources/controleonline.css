@@ -310,6 +310,13 @@ body.skin-controleonline a:hover {
 	margin-top: 1.25rem;
 }
 
+/* Home: links for people who write the documentation (style guide, article model). */
+.co-hero-editors {
+	margin: 1rem 0 0;
+	font-size: 0.9rem;
+	color: #d8dce5;
+}
+
 .co-btn {
 	display: inline-flex;
 	align-items: center;
@@ -521,5 +528,18 @@ body.skin-controleonline a:hover {
 	.co-footer {
 		flex-direction: column;
 		align-items: flex-start;
+	}
+}
+
+/* The "Disponível em <URL>" line is shown by this skin: a long page URL must wrap, not widen a phone screen. */
+body.skin-controleonline .printfooter {
+	overflow-wrap: anywhere;
+}
+
+/* "Baixar PDF" (PdfExport): on wide screens it is in the toolbar; the copy at the top of the content
+   is for phones, where this skin hides the toolbar. */
+@media (min-width: 981px) {
+	body.skin-controleonline .pdfexport-content-button {
+		display: none;
 	}
 }

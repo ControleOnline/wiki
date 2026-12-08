@@ -1,0 +1,7 @@
+<templatestyles src="Hero/styles.css" /><div class="co-hero-block">
+<div class="co-hero-block__text">
+<div class="co-hero-block__title" role="heading" aria-level="2">{{{titulo|{{PAGENAME}}}}}</div>
+{{#if:{{{subtitulo|}}}|<div class="co-hero-block__subtitle">{{{subtitulo}}}</div>}}
+{{#if:{{{botao_texto|}}}|<div class="co-hero-block__action">{{Botao|texto={{{botao_texto}}}|link={{{botao_link|{{FULLPAGENAME}}}}}}}</div>}}
+</div>{{#if:{{{imagem|}}}|<div class="co-hero-block__media">[[Arquivo:{{{imagem}}}|360px|alt={{{imagem_alt|{{{titulo|{{PAGENAME}}}}}}}}]]</div>}}
+</div><noinclude>{{Hero/doc}}[[Categoria:Kit de layout]]</noinclude>

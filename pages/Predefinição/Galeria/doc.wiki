@@ -1,0 +1,101 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Galeria/styles.css]] (TemplateStyles). Só administradores editam.
+
+Grade de imagens (galeria <code>mode=packed</code> do núcleo): todas com a mesma altura (<code>altura</code>, padrão 200 px), legendas abaixo (ou sobre a imagem ao passar o mouse, com <code>legendas=sobre</code>). Clicar abre o visualizador de mídia.
+
+Até 20 imagens: <code>imagem1</code>…<code>imagem20</code>, com <code>alt1</code>… (texto alternativo, obrigatório) e <code>legenda1</code>…. Sem <code>altN</code>, a página entra em [[:Categoria:Páginas com imagem sem texto alternativo]].
+
+== Exemplo ==
+<pre>
+{{Galeria
+|titulo=Telas do POS
+|imagem1=Co-help-pos-1.jpg|alt1=Tela do POS com a lista de mesas|legenda1=Mesas
+|imagem2=Co-help-pos-2.jpg|alt2=Resumo da conta da mesa|legenda2=Conta
+}}
+</pre>
+
+Resultado:
+
+{{Galeria
+|titulo=Telas do POS
+|imagem1=Co-help-pos-1.jpg|alt1=Tela do POS com a lista de mesas|legenda1=Mesas
+|imagem2=Co-help-pos-2.jpg|alt2=Resumo da conta da mesa|legenda2=Conta
+}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Grade de imagens com a mesma altura, legenda e texto alternativo obrigatório.",
+ "format": "block",
+ "params": {
+  "titulo": {
+   "label": "Título",
+   "description": "Título exibido acima da grade.",
+   "type": "string",
+   "suggested": true
+  },
+  "altura": {
+   "label": "Altura",
+   "description": "Altura das imagens em px.",
+   "type": "number",
+   "default": "200"
+  },
+  "legendas": {
+   "label": "Legendas",
+   "description": "sobre: legenda sobre a imagem ao passar o mouse.",
+   "type": "string",
+   "suggestedvalues": [
+    "sobre"
+   ]
+  },
+  "imagem1": {
+   "label": "Imagem 1",
+   "description": "Arquivo da imagem 1 (ex.: Co-help-pos-1.jpg). Repita até imagem20.",
+   "type": "wiki-file-name",
+   "required": true,
+   "suggested": true
+  },
+  "alt1": {
+   "label": "Texto alternativo 1",
+   "description": "Descreve a imagem 1 para leitores de tela. Obrigatório.",
+   "type": "string",
+   "required": true,
+   "suggested": true
+  },
+  "legenda1": {
+   "label": "Legenda 1",
+   "description": "Texto exibido junto da imagem 1.",
+   "type": "content",
+   "suggested": true
+  },
+  "imagem2": {
+   "label": "Imagem 2",
+   "description": "Arquivo da imagem 2 (ex.: Co-help-pos-1.jpg). Repita até imagem20.",
+   "type": "wiki-file-name",
+   "suggested": true
+  },
+  "alt2": {
+   "label": "Texto alternativo 2",
+   "description": "Descreve a imagem 2 para leitores de tela. Obrigatório.",
+   "type": "string",
+   "suggested": true
+  },
+  "legenda2": {
+   "label": "Legenda 2",
+   "description": "Texto exibido junto da imagem 2.",
+   "type": "content",
+   "suggested": true
+  }
+ },
+ "paramOrder": [
+  "titulo",
+  "altura",
+  "legendas",
+  "imagem1",
+  "alt1",
+  "legenda1",
+  "imagem2",
+  "alt2",
+  "legenda2"
+ ]
+}
+</templatedata>
