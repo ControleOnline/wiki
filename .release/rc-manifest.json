@@ -1,7 +1,7 @@
 {
   "version": "1.0.5",
-  "rc": 1,
-  "branch": "rc/1.0.5-rc.1",
+  "rc": 2,
+  "branch": "rc/1.0.5-rc.2",
   "baseMaster": "3a8df61211f513e1cd88a9c2b51c31cd710a446b",
   "baseTag": "v1.0.4",
   "tasks": [
@@ -10,6 +10,6 @@
   "taskRepository": "ControleOnline/app-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/wiki": "d556268a076dae0cde44fb3219d8f93ca32f14a4"
+    "ControleOnline/wiki": "c5dcfa41a193e5c9d1a9eaa1a102910c1c2219c5"
   }
 }
