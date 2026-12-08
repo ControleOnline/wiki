@@ -10,14 +10,14 @@ Publishes the wiki pages kept in pages/ (templates of the documentation kit, etc
   wiki-pages.py all                        publish every page
 
 Env: MW_API (e.g. https://ajuda.controleonline.com/api.php), MW_USER, MW_PASS (a bot password or the account's
-password); DRY_RUN=true only lists. Pages in Predefinição: are protected so only administrators edit them
+password); DRY_RUN=true only lists. Pages in Predefinição: and Ajuda: (kit, style guide) are protected so only administrators edit them
 (edit=sysop, move=sysop) when the account may protect; otherwise a warning is printed.
 Never deletes a page: a file removed from pages/ is only reported.
 """
 import json, os, subprocess, sys, urllib.parse, urllib.request, http.cookiejar
 
 ROOT = 'pages'
-PROTECT_NS = ('Predefinição:',)
+PROTECT_NS = ('Predefinição:', 'Ajuda:')
 
 
 def title_of(path):
@@ -125,7 +125,7 @@ def main():
                 print(f'::warning::{title}: the account cannot protect pages; protect it by hand (edit/move: administradores).')
                 continue
             res = api.call({'action': 'protect', 'title': title, 'protections': 'edit=sysop|move=sysop',
-                            'expiry': 'infinite|infinite', 'reason': 'Kit de layout: edição só por administradores',
+                            'expiry': 'infinite|infinite', 'reason': 'Página versionada no repositório da wiki: edição só por administradores',
                             'token': api.token('csrf')}, post=True)
             if 'error' in res:
                 print(f'::warning::{title}: protect: {res["error"].get("info")}')

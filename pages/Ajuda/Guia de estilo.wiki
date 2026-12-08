@@ -1,0 +1,278 @@
+Referência para quem escreve na Central de Ajuda, pessoas e agentes documentadores, para fazer páginas consistentes, bonitas e úteis. Cada componente traz o código para copiar e o resultado renderizado logo abaixo. Esta página só é editada por administradores.
+
+__TOC__
+
+== Estrutura de um artigo ==
+Use esta ordem em artigos de ação (como fazer algo numa tela):
+
+# '''Título orientado a tarefa''': "Como fechar a mesa no POS", não "Mesas".
+# '''Objetivo''': o que a pessoa consegue fazer e para quem é a página, em até 3 linhas.
+# '''Quando usar''': em que situação o procedimento se aplica.
+# '''Antes de começar''': permissões, cadastros e estado necessários (use a [[#Ficha|Ficha]]).
+# '''Passo a passo''': com [[#Passos|Passos]] e um print por passo relevante.
+# '''Resultado esperado''': o que a pessoa vê quando deu certo.
+# '''Problemas comuns''': erro, causa e o que fazer.
+
+Páginas técnicas seguem: visão geral, diagrama, regras, operação, manutenção e módulos relacionados. No fim de toda página, links para páginas relacionadas e de volta para a [[Página principal]].
+
+== Regras de UX ==
+=== Hierarquia visual ===
+* No máximo '''um''' [[#Hero|Hero]] por página, no topo.
+* <code>==</code> (h2) para seções e <code>===</code> (h3) para subseções, sem pular nível.
+* Parágrafos curtos (até 4 linhas); listas para enumerações.
+* Negrito só para nomes de botões, menus e campos, exatamente como aparecem na tela.
+
+=== Imagens ===
+* Um print '''sanitizado''' por passo relevante, recortado na área da ação. Nunca dados reais de clientes, tokens ou URLs privadas.
+* Toda imagem com '''texto alternativo''' (o que a imagem mostra) e '''legenda'''.
+* [[#Carrossel|Carrossel]] só para sequência de 3 ou mais prints da mesma jornada; [[#Galeria|Galeria]] para prints comparáveis.
+
+=== Diagramas ===
+* [[#Mermaid|Mermaid]] quando o fluxo tem 3 ou mais etapas, decisões ou integrações.
+* Sempre com uma frase que resume o fluxo em texto.
+
+=== Callouts ===
+* Com parcimônia: no máximo um por seção, salvo risco real.
+* O tipo certo: nota (contexto), dica (atalho), atenção (pode dar errado), perigo (não tem volta).
+
+=== Acessibilidade ===
+* Texto alternativo em toda imagem e resumo em texto de todo diagrama.
+* Informação nunca depende só da cor: os callouts têm ícone e rótulo.
+* Contraste mínimo WCAG AA; links com texto que diz o destino (nada de "clique aqui").
+
+=== Celular ===
+* Confira a página em 360 px de largura: sem rolagem horizontal, imagens e diagramas cabendo, cards empilhados.
+* Evite tabelas largas; prefira cards ou listas.
+
+=== PDF ===
+* Confira a página pelo [[#Baixar PDF|Baixar PDF]]: diagramas nítidos, carrossel impresso em grade, nada cortado entre páginas.
+* Links importantes com texto que se explica sozinho, porque no papel não há clique.
+
+== Componentes ==
+Todos vêm do [[:Categoria:Kit de layout|kit de layout]]; cada predefinição tem a própria página <code>/doc</code> com todos os parâmetros.
+
+=== Hero ===
+Abertura da página de um app, visão ou artigo. No máximo um por página.
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{Hero
+|titulo=Fechar a mesa no POS
+|subtitulo=Cobre o saldo e encerre a mesa sem sair do POS.
+|botao_texto=Ver o checklist
+|botao_link=#Checklist_de_revisão
+}}
+</pre>
+
+Resultado:
+
+{{Hero
+|titulo=Fechar a mesa no POS
+|subtitulo=Cobre o saldo e encerre a mesa sem sair do POS.
+|botao_texto=Ver o checklist
+|botao_link=#Checklist_de_revisão
+}}
+
+=== Cards ===
+Navegação entre apps, seções ou artigos. Nunca use tabela como menu.
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{Cards|
+{{Card|icone=🧾|titulo=POS|texto=Balcão, comandas e caixa.|link=Project/POS}}
+{{Card|icone=📊|titulo=Manager|texto=Gestão da empresa.|link=Project/Manager}}
+{{Card|icone=🌐|titulo=Site|texto=Conheça a Controle Online.|link=https://www.controleonline.com}}
+}}
+</pre>
+
+Resultado:
+
+{{Cards|
+{{Card|icone=🧾|titulo=POS|texto=Balcão, comandas e caixa.|link=Project/POS}}
+{{Card|icone=📊|titulo=Manager|texto=Gestão da empresa.|link=Project/Manager}}
+{{Card|icone=🌐|titulo=Site|texto=Conheça a Controle Online.|link=https://www.controleonline.com}}
+}}
+
+=== Callout ===
+Nota, dica, atenção ou perigo.
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{Callout|tipo=nota|Este fluxo cobre o fechamento no POS.}}
+{{Callout|tipo=dica|Confira o total antes de cobrar.}}
+{{Callout|tipo=atencao|titulo=Antes de fechar|A mesa precisa estar paga.}}
+{{Callout|tipo=perigo|Fechar a mesa não pode ser desfeito.}}
+</pre>
+
+Resultado:
+
+{{Callout|tipo=nota|Este fluxo cobre o fechamento no POS.}}
+{{Callout|tipo=dica|Confira o total antes de cobrar.}}
+{{Callout|tipo=atencao|titulo=Antes de fechar|A mesa precisa estar paga.}}
+{{Callout|tipo=perigo|Fechar a mesa não pode ser desfeito.}}
+
+=== Passos ===
+Passo a passo numerado, com print nos passos relevantes (<code>imagem</code> e <code>alt</code>).
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{Passos|
+{{Passo|titulo=Abra a mesa|texto=Entre na mesa que será encerrada.|imagem=Co-help-pos-1.jpg|alt=Tela do POS com a lista de mesas}}
+{{Passo|titulo=Cobre o saldo|texto=Toque em '''Cobrar saldo'''.}}
+{{Passo|titulo=Feche a mesa|texto=Toque em '''Fechar mesa''' e confirme.}}
+}}
+</pre>
+
+Resultado:
+
+{{Passos|
+{{Passo|titulo=Abra a mesa|texto=Entre na mesa que será encerrada.|imagem=Co-help-pos-1.jpg|alt=Tela do POS com a lista de mesas}}
+{{Passo|titulo=Cobre o saldo|texto=Toque em '''Cobrar saldo'''.}}
+{{Passo|titulo=Feche a mesa|texto=Toque em '''Fechar mesa''' e confirme.}}
+}}
+
+=== Abas ===
+O mesmo conteúdo em variantes: web e app, perfis, visões. Na impressão, todas as abas aparecem.
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{Abas
+|Android|Abra o app e toque em '''Menu'''.
+|Web|Acesse o painel e clique em '''Menu'''.
+}}
+</pre>
+
+Resultado:
+
+{{Abas
+|Android|Abra o app e toque em '''Menu'''.
+|Web|Acesse o painel e clique em '''Menu'''.
+}}
+
+=== Ficha ===
+Resumo do recurso: app ou visão, menu e perfil necessário. Fica ao lado do texto no computador e acima dele no celular.
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{Ficha
+|titulo=Fechar mesa
+|app=POS (garçom)
+|menu=Mesas → mesa
+|perfil=Usuário autorizado a cobrar
+}}
+</pre>
+
+Resultado:
+
+{{Ficha
+|titulo=Fechar mesa
+|app=POS (garçom)
+|menu=Mesas → mesa
+|perfil=Usuário autorizado a cobrar
+}}
+
+=== Botao ===
+Ação principal: abrir uma tela, baixar, falar com o suporte. <code>estilo=secundario</code> para a ação secundária.
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{Botao|texto=Abrir a Central|link=Página principal}} {{Botao|texto=Site|link=https://www.controleonline.com|estilo=secundario}}
+</pre>
+
+Resultado:
+
+{{Botao|texto=Abrir a Central|link=Página principal}} {{Botao|texto=Site|link=https://www.controleonline.com|estilo=secundario}}
+
+=== Mermaid ===
+Fluxos, sequências e estados. Resumo do fluxo: o cliente abre a mesa; se a conta estiver paga, a mesa é fechada; se não, o saldo é cobrado antes.
+
+Dentro do diagrama não use <code><nowiki>[[</nowiki></code> nem <code><nowiki>{{</nowiki></code>. Em erro de sintaxe, a página mostra a mensagem no lugar do diagrama.
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{#mermaid:flowchart LR
+  A(Cliente abre a mesa) --> B{Conta paga?}
+  B -->|Sim| C(Fechar a mesa)
+  B -->|Não| D(Cobrar o saldo)
+  D --> C
+}}
+</pre>
+
+Resultado:
+
+{{#mermaid:flowchart LR
+  A(Cliente abre a mesa) --> B{Conta paga?}
+  B -->|Sim| C(Fechar a mesa)
+  B -->|Não| D(Cobrar o saldo)
+  D --> C
+}}
+
+=== Carrossel ===
+Sequência de 3 ou mais prints da mesma jornada, uma imagem por vez. Navega por setas, teclado e deslizar; clicar amplia. <code>altN</code> é obrigatório.
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{Carrossel
+|titulo=Fechar a mesa no POS
+|imagem1=Co-help-pos-1.jpg|alt1=Tela do POS com a lista de mesas|legenda1=1. Escolha a mesa.
+|imagem2=Co-help-pos-2.jpg|alt2=Resumo da conta da mesa|legenda2=2. Confira a conta.
+|imagem3=Co-help-pos-3.jpg|alt3=Tela de cobrança do saldo|legenda3=3. Cobre o saldo.
+}}
+</pre>
+
+Resultado:
+
+{{Carrossel
+|titulo=Fechar a mesa no POS
+|imagem1=Co-help-pos-1.jpg|alt1=Tela do POS com a lista de mesas|legenda1=1. Escolha a mesa.
+|imagem2=Co-help-pos-2.jpg|alt2=Resumo da conta da mesa|legenda2=2. Confira a conta.
+|imagem3=Co-help-pos-3.jpg|alt3=Tela de cobrança do saldo|legenda3=3. Cobre o saldo.
+}}
+
+=== Galeria ===
+Prints comparáveis em grade, com a mesma altura. <code>altN</code> é obrigatório.
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+{{Galeria
+|titulo=Telas do POS
+|imagem1=Co-help-pos-1.jpg|alt1=Tela do POS com a lista de mesas|legenda1=Mesas
+|imagem2=Co-help-pos-2.jpg|alt2=Resumo da conta da mesa|legenda2=Conta
+}}
+</pre>
+
+Resultado:
+
+{{Galeria
+|titulo=Telas do POS
+|imagem1=Co-help-pos-1.jpg|alt1=Tela do POS com a lista de mesas|legenda1=Mesas
+|imagem2=Co-help-pos-2.jpg|alt2=Resumo da conta da mesa|legenda2=Conta
+}}
+
+=== Baixar PDF ===
+Toda página de conteúdo tem o botão '''Baixar PDF''' (na barra de ações; no celular, no topo do conteúdo). Para linkar direto, use <code>?action=pdf</code>:
+
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere;">
+[{{fullurl:Ajuda:Guia de estilo|action=pdf}} Baixar este guia em PDF]
+</pre>
+
+Resultado: [{{fullurl:Ajuda:Guia de estilo|action=pdf}} Baixar este guia em PDF]
+
+== Checklist de revisão ==
+O mesmo checklist que a revisão de documentação usa para aprovar uma página:
+
+* ☐ Fonte em produção confirmada (release, tag ou publicação) e citada na task.
+* ☐ Estrutura do tipo de página respeitada.
+* ☐ Hierarquia de títulos correta.
+* ☐ Componentes adequados ao conteúdo (Mermaid em fluxos, passos com print, cards na navegação).
+* ☐ Imagens sanitizadas, com texto alternativo e legenda.
+* ☐ Acessibilidade: alt, resumo de diagrama, cor não é o único sinal.
+* ☐ Celular em 360 px sem rolagem horizontal.
+* ☐ PDF/impressão legível.
+* ☐ Navegação: página alcançável pela Home ou categoria; links cruzados.
+* ☐ Segurança editorial: sem dados de clientes, credenciais ou URLs privadas.
+
+Páginas com imagem sem texto alternativo aparecem em [[:Categoria:Páginas com imagem sem texto alternativo]].
+
+== Modelo de artigo ==
+Digite o título da página nova (ex.: <code>Project/POS - Como fechar a mesa</code>) e a página abre já com a estrutura do [[Predefinição:Modelo de artigo|modelo de artigo]]:
+
+<inputbox>
+type=create
+preload=Predefinição:Modelo de artigo
+default=Project/
+placeholder=Project/App - Como ...
+buttonlabel=Criar página com o modelo
+</inputbox>
+
+[[Categoria:Kit de layout]]

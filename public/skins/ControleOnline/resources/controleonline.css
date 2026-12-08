@@ -310,6 +310,13 @@ body.skin-controleonline a:hover {
 	margin-top: 1.25rem;
 }
 
+/* Home: links for people who write the documentation (style guide, article model). */
+.co-hero-editors {
+	margin: 1rem 0 0;
+	font-size: 0.9rem;
+	color: #d8dce5;
+}
+
 .co-btn {
 	display: inline-flex;
 	align-items: center;

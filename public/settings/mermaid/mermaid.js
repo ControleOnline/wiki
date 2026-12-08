@@ -3,6 +3,10 @@
  * console and mermaid.js leaves its error drawing at the end of <body>. Here each diagram is checked
  * with mermaid.parse(): a broken one shows a readable message in its own place, and the stray error
  * drawings are removed, so the rest of the page is untouched.
+ *
+ * The extension also draws only the diagrams already in the page when its script runs, which on a
+ * long page can be before the parser reaches them (app-community#1847): those are drawn here once
+ * the page is loaded, with the same strict security level.
  */
 ( function () {
 	'use strict';
@@ -60,5 +64,45 @@
 		} );
 	}
 
-	mw.loader.using( 'ext.mermaid' ).then( check );
+	var counter = 0;
+
+	function renderMissed() {
+		var mermaid = window.mermaid;
+		if ( !mermaid || typeof mermaid.render !== 'function' ) {
+			return;
+		}
+		document.querySelectorAll( '.ext-mermaid' ).forEach( function ( item ) {
+			var dots = item.querySelector( '.mermaid-dots' ),
+				data, id;
+			// The extension hides the dots as soon as it takes a diagram: visible dots = never taken.
+			if ( !dots || dots.style.display === 'none' || item.querySelector( 'svg, .ext-mermaid-error' ) ) {
+				return;
+			}
+			try {
+				data = JSON.parse( item.getAttribute( 'data-mermaid' ) || '{}' );
+			} catch ( e ) {
+				showError( item, e );
+				return;
+			}
+			dots.style.display = 'none';
+			id = 'ext-mermaid-late-' + ( counter++ );
+			mermaid.initialize( $.extend( {}, data.config || {}, { securityLevel: 'strict' } ) );
+			mermaid.render( id + '-svg', decode( data.content || '' ) ).then( function ( result ) {
+				var box = document.createElement( 'div' );
+				box.id = id;
+				box.innerHTML = result.svg;
+				item.appendChild( box );
+			}, function ( e ) {
+				showError( item, e );
+				removeStrayErrors();
+			} );
+		} );
+	}
+
+	mw.loader.using( 'ext.mermaid' ).then( function () {
+		$( function () {
+			check();
+			renderMissed();
+		} );
+	} );
 }() );
