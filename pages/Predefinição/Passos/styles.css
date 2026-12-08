@@ -1,0 +1,49 @@
+.co-steps {
+	counter-reset: co-step;
+	margin: 1rem 0;
+}
+.co-step {
+	position: relative;
+	counter-increment: co-step;
+	margin: 0 0 1rem;
+	padding: 0.9rem 1rem 0.9rem 3.4rem;
+	border: 1px solid rgba(128, 128, 128, 0.35);
+	border-radius: 14px;
+	background: rgba(128, 128, 128, 0.08);
+	color: inherit;
+}
+.co-step::before {
+	content: counter(co-step);
+	position: absolute;
+	top: 0.85rem;
+	left: 0.9rem;
+	width: 1.8rem;
+	height: 1.8rem;
+	border-radius: 50%;
+	background: #1f5fbf;
+	color: #ffffff;
+	font-weight: 700;
+	line-height: 1.8rem;
+	text-align: center;
+}
+.co-step__title {
+	font-weight: 700;
+	margin-bottom: 0.2rem;
+}
+.co-step__text p {
+	margin: 0.2rem 0 0;
+}
+.co-step__media {
+	margin-top: 0.6rem;
+}
+.co-step__media img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 10px;
+}
+@media print {
+	.co-step {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+}

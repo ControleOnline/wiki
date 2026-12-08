@@ -1,0 +1,72 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Hero/styles.css]] (TemplateStyles). Só administradores editam.
+
+Abertura da página: título, subtítulo, imagem e botão opcionais. Use no máximo um por página.
+
+== Exemplo ==
+<pre>
+{{Hero
+|titulo=Fechar a mesa no POS
+|subtitulo=Cobre o saldo e encerre a mesa sem sair do POS.
+|botao_texto=Ver passo a passo
+|botao_link=#Passo_a_passo
+}}
+</pre>
+
+Resultado:
+
+{{Hero
+|titulo=Fechar a mesa no POS
+|subtitulo=Cobre o saldo e encerre a mesa sem sair do POS.
+|botao_texto=Ver passo a passo
+|botao_link=#Passo_a_passo
+}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Abertura da página (um por página).",
+ "format": "block",
+ "params": {
+  "titulo": {
+   "label": "Título",
+   "description": "Título exibido. Padrão: nome da página.",
+   "type": "string",
+   "suggested": true
+  },
+  "subtitulo": {
+   "label": "Subtítulo",
+   "description": "Uma frase com o objetivo da página.",
+   "type": "string",
+   "suggested": true
+  },
+  "imagem": {
+   "label": "Imagem",
+   "description": "Arquivo, sem o prefixo Arquivo:.",
+   "type": "wiki-file-name"
+  },
+  "imagem_alt": {
+   "label": "Texto alternativo",
+   "description": "Descrição da imagem para leitores de tela.",
+   "type": "string"
+  },
+  "botao_texto": {
+   "label": "Texto do botão",
+   "description": "Rótulo do botão.",
+   "type": "string"
+  },
+  "botao_link": {
+   "label": "Link do botão",
+   "description": "Página, âncora (#Seção) ou URL.",
+   "type": "string"
+  }
+ },
+ "paramOrder": [
+  "titulo",
+  "subtitulo",
+  "imagem",
+  "imagem_alt",
+  "botao_texto",
+  "botao_link"
+ ]
+}
+</templatedata>

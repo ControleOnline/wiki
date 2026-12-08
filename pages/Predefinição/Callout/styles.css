@@ -1,0 +1,37 @@
+.co-callout {
+	margin: 1rem 0;
+	padding: 0.8rem 1rem;
+	border: 1px solid rgba(128, 128, 128, 0.35);
+	border-left-width: 6px;
+	border-radius: 12px;
+	color: inherit;
+}
+.co-callout__label {
+	margin-bottom: 0.25rem;
+	font-weight: 700;
+}
+.co-callout__body p {
+	margin: 0.3rem 0 0;
+}
+.co-callout--nota {
+	border-left-color: #2f6fdb;
+	background: rgba(47, 111, 219, 0.12);
+}
+.co-callout--dica {
+	border-left-color: #2e8b57;
+	background: rgba(46, 139, 87, 0.12);
+}
+.co-callout--atencao {
+	border-left-color: #c98a00;
+	background: rgba(201, 138, 0, 0.14);
+}
+.co-callout--perigo {
+	border-left-color: #d93025;
+	background: rgba(217, 48, 37, 0.12);
+}
+@media print {
+	.co-callout {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+}

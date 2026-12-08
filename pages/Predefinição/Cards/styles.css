@@ -1,0 +1,44 @@
+.co-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 1rem;
+	margin: 1rem 0;
+}
+.co-card {
+	min-width: 0;
+	padding: 1rem 1.1rem;
+	border: 1px solid rgba(128, 128, 128, 0.35);
+	border-radius: 16px;
+	background: rgba(128, 128, 128, 0.08);
+	color: inherit;
+}
+.co-card__head {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 0.4rem;
+}
+.co-card__icon {
+	font-size: 1.4em;
+	line-height: 1;
+}
+.co-card__title {
+	font-weight: 700;
+	font-size: 1.05em;
+}
+.co-card__text {
+	color: inherit;
+}
+.co-card__text p {
+	margin: 0.3rem 0 0;
+}
+@media print {
+	.co-cards {
+		display: block;
+	}
+	.co-card {
+		margin-bottom: 0.6rem;
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+}

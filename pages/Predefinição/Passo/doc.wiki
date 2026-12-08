@@ -1,0 +1,61 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Passo/styles.css]] (TemplateStyles). Só administradores editam.
+
+Um passo de [[Predefinição:Passos|Passos]]: título, texto e imagem opcional (sempre com texto alternativo).
+
+== Exemplo ==
+<pre>
+{{Passos|
+{{Passo|titulo=Confira o resumo|texto=Mesa, itens e total. O status deve ser '''Pronto'''.}}
+}}
+</pre>
+
+Resultado:
+
+{{Passos|
+{{Passo|titulo=Confira o resumo|texto=Mesa, itens e total. O status deve ser '''Pronto'''.}}
+}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Passo de um {{Passos}}.",
+ "format": "block",
+ "params": {
+  "titulo": {
+   "label": "Título",
+   "description": "Ação do passo, curta.",
+   "type": "string",
+   "suggested": true
+  },
+  "texto": {
+   "label": "Texto",
+   "description": "Detalhe do passo (ou parâmetro 1).",
+   "type": "content",
+   "required": true
+  },
+  "imagem": {
+   "label": "Imagem",
+   "description": "Print do passo, sem o prefixo Arquivo:.",
+   "type": "wiki-file-name"
+  },
+  "alt": {
+   "label": "Texto alternativo",
+   "description": "Descrição da imagem. Obrigatório quando houver imagem.",
+   "type": "string"
+  },
+  "largura": {
+   "label": "Largura",
+   "description": "Largura da imagem.",
+   "type": "string",
+   "default": "480px"
+  }
+ },
+ "paramOrder": [
+  "titulo",
+  "texto",
+  "imagem",
+  "alt",
+  "largura"
+ ]
+}
+</templatedata>

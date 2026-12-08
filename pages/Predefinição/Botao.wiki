@@ -1,0 +1,1 @@
+<templatestyles src="Botao/styles.css" /><span class="co-button {{#ifeq:{{{estilo|}}}|secundario|co-button--secondary}}">{{#if:{{#pos:{{{link|}}}|://}}|[{{{link}}} {{{texto|Saiba mais}}}]|[[{{{link|{{FULLPAGENAME}}}}}|{{{texto|Saiba mais}}}]]}}</span><noinclude>{{Botao/doc}}[[Categoria:Kit de layout]]</noinclude>

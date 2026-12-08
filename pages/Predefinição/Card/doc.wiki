@@ -1,0 +1,55 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Card/styles.css]] (TemplateStyles). Só administradores editam.
+
+Um card da grade [[Predefinição:Cards|Cards]]: ícone, título, texto e link opcionais.
+
+== Exemplo ==
+<pre>
+{{Cards|
+{{Card|icone=💡|titulo=Dica|texto=Use Cards para mostrar atalhos.|link=Página principal}}
+}}
+</pre>
+
+Resultado:
+
+{{Cards|
+{{Card|icone=💡|titulo=Dica|texto=Use Cards para mostrar atalhos.|link=Página principal}}
+}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Card de uma grade {{Cards}}.",
+ "format": "block",
+ "params": {
+  "icone": {
+   "label": "Ícone",
+   "description": "Emoji ou caractere curto (decorativo).",
+   "type": "string",
+   "suggested": true
+  },
+  "titulo": {
+   "label": "Título",
+   "description": "Título do card.",
+   "type": "string",
+   "required": true
+  },
+  "texto": {
+   "label": "Texto",
+   "description": "Texto curto.",
+   "type": "content",
+   "suggested": true
+  },
+  "link": {
+   "label": "Link",
+   "description": "Página da wiki ou URL (https://...).",
+   "type": "string"
+  }
+ },
+ "paramOrder": [
+  "icone",
+  "titulo",
+  "texto",
+  "link"
+ ]
+}
+</templatedata>
