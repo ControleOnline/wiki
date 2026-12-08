@@ -109,3 +109,7 @@ $wgPdfExportHideSelectors = [ '.co-header', '.co-toolbar', '.co-drawer', '.co-me
 $wgPdfExportPaperSelectors = [ '.co-app', '.co-shell', '.co-content', '.co-article' ];
 // Documentation kit blocks are never split across two pages.
 $wgPdfExportAvoidBreakSelectors = [ '.co-card', '.co-callout', '.co-step', '.co-ficha', '.co-hero-block', '.co-carousel li.gallerybox', '.co-gallery li.gallerybox' ];
+
+// Style guide (app-community#1847): Ajuda:Guia de estilo creates new pages from Predefinição:Modelo de
+// artigo with an <inputbox type=create>. InputBox ships with MediaWiki.
+wfLoadExtension( 'InputBox' );
