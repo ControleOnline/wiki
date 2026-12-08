@@ -1,0 +1,4 @@
+<templatestyles src="Callout/styles.css" /><div class="co-callout co-callout--{{#switch:{{lc:{{{tipo|nota}}}}}|dica=dica|atencao|atenção=atencao|perigo=perigo|#default=nota}}" role="note">
+<div class="co-callout__label"><span aria-hidden="true">{{#switch:{{lc:{{{tipo|nota}}}}}|dica=💡|atencao|atenção=⚠️|perigo=⛔|#default=ℹ️}}</span> {{#if:{{{titulo|}}}|{{{titulo}}}|{{#switch:{{lc:{{{tipo|nota}}}}}|dica=Dica|atencao|atenção=Atenção|perigo=Perigo|#default=Nota}}}}</div>
+<div class="co-callout__body">{{{1|{{{texto|}}}}}}</div>
+</div><noinclude>{{Callout/doc}}[[Categoria:Kit de layout]]</noinclude>

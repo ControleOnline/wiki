@@ -1,0 +1,1 @@
+Predefinições do kit de layout da documentação (hero, cards, callouts, passos, abas, ficha e botão). Cada uma tem a própria página <code>/doc</code> com exemplo e TemplateData.

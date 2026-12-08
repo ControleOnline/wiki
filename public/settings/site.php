@@ -12,3 +12,17 @@ if (!defined('MEDIAWIKI')) {
 // Old /index.php?title=... links keep working.
 $wgArticlePath = '/wiki/$1';
 $wgUsePathInfo = true;
+
+// Documentation layout kit (app-community#1845): templates {{Hero}}, {{Cards}}/{{Card}}, {{Callout}},
+// {{Passos}}/{{Passo}}, {{Abas}}, {{Ficha}} and {{Botao}}, kept in pages/ and published by the deploy.
+// ParserFunctions (optional parameters) and TemplateData (documentation) ship with MediaWiki;
+// TemplateStyles REL1_40 (CSS per template, with its css-sanitizer in its own vendor/) and
+// TabberNeue 2.7.4 (the last line that runs on MediaWiki 1.39/1.40) live in extensions/.
+wfLoadExtension( 'ParserFunctions' );
+// {{#pos:}} in {{Card}} and {{Botao}} tells a URL from a wiki page.
+$wgPFEnableStringFunctions = true;
+wfLoadExtension( 'TemplateData' );
+wfLoadExtension( 'TemplateStyles' );
+wfLoadExtension( 'TabberNeue' );
+// Selecting a tab does not rewrite the page URL.
+$wgTabberNeueUpdateLocationOnTabChange = false;

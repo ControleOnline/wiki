@@ -1,0 +1,36 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Cards/styles.css]] (TemplateStyles). Só administradores editam.
+
+Grade responsiva de [[Predefinição:Card|cards]]: 1 coluna no celular, várias no desktop.
+
+== Exemplo ==
+<pre>
+{{Cards|
+{{Card|icone=🧾|titulo=Pedidos|texto=Acompanhe pedidos e status.|link=Pedidos}}
+{{Card|icone=👥|titulo=Clientes|texto=Cadastro e contatos.|link=Clientes}}
+{{Card|icone=🌐|titulo=Site|texto=Conheça a Controle Online.|link=https://www.controleonline.com}}
+}}
+</pre>
+
+Resultado:
+
+{{Cards|
+{{Card|icone=🧾|titulo=Pedidos|texto=Acompanhe pedidos e status.|link=Pedidos}}
+{{Card|icone=👥|titulo=Clientes|texto=Cadastro e contatos.|link=Clientes}}
+{{Card|icone=🌐|titulo=Site|texto=Conheça a Controle Online.|link=https://www.controleonline.com}}
+}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Grade de cards. O conteúdo é uma sequência de {{Card}}.",
+ "format": "block",
+ "params": {
+  "1": {
+   "label": "Cards",
+   "description": "Uma ou mais predefinições {{Card}}.",
+   "type": "content",
+   "required": true
+  }
+ }
+}
+</templatedata>
