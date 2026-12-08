@@ -30,6 +30,33 @@ Actions → *Pull wiki from FTP* → informe a branch da task. Os arquivos do se
 
 As páginas ficam em `/wiki/Página`. Os links antigos `/index.php?title=Página` continuam funcionando.
 
+## Diagramas Mermaid
+
+Extensão [Mermaid](https://github.com/SemanticMediaWiki/Mermaid) 6.0.2 em `public/extensions/Mermaid` (só os arquivos de execução), carregada em `public/settings/site.php`. O desenho é feito no navegador, então o servidor não precisa de Node. Cada diagrama fica num cartão claro, que se lê bem na skin ControleOnline, na MinervaNeue e na impressão/PDF. Um diagrama com erro de sintaxe mostra a mensagem no próprio lugar (`public/settings/mermaid/`).
+
+```
+{{#mermaid:graph LR
+  A[Cliente abre solicitação] --> B{Tem IA?}
+  B -->|Sim| C[IA responde]
+  B -->|Não| D[Equipe atende]
+}}
+
+{{#mermaid:sequenceDiagram
+  Cliente->>App: Envia mensagem
+  App->>API: POST /tasks
+  API-->>App: 201 Created
+}}
+
+{{#mermaid:stateDiagram-v2
+  [*] --> open
+  open --> pending
+  pending --> closed
+  closed --> [*]
+}}
+```
+
+Dentro de `{{#mermaid:...}}`, `|` pode ser usado normalmente. Evite `[[` e `}}` no texto do diagrama, porque o MediaWiki interpreta esses caracteres antes.
+
 ## Secrets (Settings → Secrets and variables → Actions)
 
 | Nome | O que é |
