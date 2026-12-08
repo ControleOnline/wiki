@@ -10,14 +10,6 @@ MediaWiki em `public/`, publicada por FTP pelo GitHub Actions.
 - O deploy nunca apaga nada no servidor e nunca envia `LocalSettings.php`, `images/`, `cache/`, logs ou `.env`.
 - Configurações versionadas ficam em `public/settings/site.php` (sem senhas). Na primeira vez, o deploy acrescenta ao `LocalSettings.php` do servidor a linha que carrega esse arquivo, guardando antes uma cópia `LocalSettings.backup-<data>.php`.
 
-## Trazer a wiki do servidor
-
-Actions → *Pull wiki from FTP* → informe a branch da task. Os arquivos do servidor vêm para `public/` e um PR é aberto.
-
-## URLs amigáveis
-
-As páginas ficam em `/wiki/Página`. Os links antigos `/index.php?title=Página` continuam funcionando.
-
 ## Páginas versionadas (`pages/`) e kit de layout
 
 As predefinições do kit de layout da documentação ficam em `pages/` e são publicadas pela API depois do deploy dos arquivos (job `pages` de `wiki-deploy.yml`, com `MEDIAWIKI_USERNAME`/`MEDIAWIKI_PASSWORD`). Também ficam lá as páginas migradas para o kit.
@@ -29,6 +21,14 @@ As predefinições do kit de layout da documentação ficam em `pages/` e são p
 - Nada é apagado na wiki: uma página removida de `pages/` só é listada.
 
 Kit (`Predefinição:Hero`, `Cards`/`Card`, `Callout`, `Passos`/`Passo`, `Abas`, `Ficha`, `Botao`): cada uma tem o próprio `/styles.css` (TemplateStyles) e `/doc` com exemplo e TemplateData, na [[Categoria:Kit de layout]]. As cores são neutras (texto herdado, fundos translúcidos), então servem na skin escura ControleOnline, na MinervaNeue e no papel, sem CSS em `MediaWiki:Common.css`. Extensões: ParserFunctions e TemplateData (do MediaWiki), TemplateStyles REL1_40 (com o `css-sanitizer` no `vendor/` dela) e TabberNeue 2.7.4.
+
+## Trazer a wiki do servidor
+
+Actions → *Pull wiki from FTP* → informe a branch da task. Os arquivos do servidor vêm para `public/` e um PR é aberto.
+
+## URLs amigáveis
+
+As páginas ficam em `/wiki/Página`. Os links antigos `/index.php?title=Página` continuam funcionando.
 
 ## Secrets (Settings → Secrets and variables → Actions)
 

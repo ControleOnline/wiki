@@ -8,11 +8,6 @@ if (!defined('MEDIAWIKI')) {
     exit;
 }
 
-// Friendly URLs: /wiki/Página instead of /index.php?title=Página (rewrite in public/.htaccess).
-// Old /index.php?title=... links keep working.
-$wgArticlePath = '/wiki/$1';
-$wgUsePathInfo = true;
-
 // Documentation layout kit (app-community#1845): templates {{Hero}}, {{Cards}}/{{Card}}, {{Callout}},
 // {{Passos}}/{{Passo}}, {{Abas}}, {{Ficha}} and {{Botao}}, kept in pages/ and published by the deploy.
 // ParserFunctions (optional parameters) and TemplateData (documentation) ship with MediaWiki;
@@ -26,3 +21,8 @@ wfLoadExtension( 'TemplateStyles' );
 wfLoadExtension( 'TabberNeue' );
 // Selecting a tab does not rewrite the page URL.
 $wgTabberNeueUpdateLocationOnTabChange = false;
+
+// Friendly URLs: /wiki/Página instead of /index.php?title=Página (rewrite in public/.htaccess).
+// Old /index.php?title=... links keep working.
+$wgArticlePath = '/wiki/$1';
+$wgUsePathInfo = true;
