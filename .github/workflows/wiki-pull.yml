@@ -1,0 +1,87 @@
+name: Pull wiki from FTP
+
+# Brings the server's wiki (code, skins, extensions; never LocalSettings.php, uploads or cache) into
+# public/ on a task branch and opens a PR, so changes made straight on the server are not lost
+# on the next deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch da task (ex.: task-123 ou task-TMS-832)'
+        required: true
+      base:
+        description: 'Branch de destino do PR'
+        default: dev
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_PORT: ${{ secrets.FTP_PORT }}
+      WIKI_FTP_DIR: ${{ vars.WIKI_FTP_DIR }}
+      BRANCH: ${{ inputs.branch }}
+      BASE: ${{ inputs.base }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the branch names
+        run: |
+          echo "$BRANCH" | grep -Eq '^task-[A-Za-z0-9-]+$' || { echo "::error::branch must be task-<id>"; exit 1; }
+          echo "$BASE" | grep -Eq '^[A-Za-z0-9._/-]+$' || { echo "::error::invalid base"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base }}
+          fetch-depth: 0
+
+      - name: Install lftp and rsync
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp rsync
+
+      - name: Switch to the task branch
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch -q origin "$BRANCH" && git switch "$BRANCH"
+          else
+            git switch -c "$BRANCH"
+          fi
+
+      # What was already downloaded by an earlier run (even one that ran out of time).
+      - name: Restore the partial download
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/wiki-incoming
+          key: wiki-incoming-${{ github.run_id }}
+          restore-keys: wiki-incoming-
+
+      - name: Download the wiki into public/
+        timeout-minutes: 320
+        env:
+          WIKI_INCOMING: ${{ runner.temp }}/wiki-incoming
+        run: bash scripts/wiki-ftp.sh pull
+
+      - name: Keep the download for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/wiki-incoming
+          key: wiki-incoming-${{ github.run_id }}
+
+      - name: Commit and open the PR
+        run: |
+          git add -A public/
+          if git diff --cached --quiet; then echo "The repository already matches the server."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "chore(wiki): sync public/ from the server (FTP)"
+          git push -q origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --base "$BASE" --json number -q '.[0].number')" ]; then
+            gh pr create --head "$BRANCH" --base "$BASE" --title "chore(wiki): sync from the server ($BRANCH)" \
+              --body "Arquivos da wiki trazidos do servidor por FTP (sem LocalSettings.php, uploads, cache ou logs)."
+          fi

@@ -1,0 +1,43 @@
+/*
+ * Mermaid diagrams (app-community#1843): a light card around each diagram, so the "neutral" theme
+ * reads well on the dark ControleOnline skin, on MinervaNeue and on paper.
+ */
+.ext-mermaid {
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 1rem 0;
+	padding: 1rem;
+	overflow-x: auto;
+	border: 1px solid #d5dbe5;
+	border-radius: 16px;
+	background: #f7f9fc;
+	color: #1b2433;
+	text-align: center;
+}
+
+.ext-mermaid svg {
+	max-width: 100%;
+	height: auto;
+}
+
+.ext-mermaid-error {
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border-left: 4px solid #b3261e;
+	border-radius: 8px;
+	background: #fdecea;
+	color: #5c1410;
+	font-size: 0.9rem;
+	text-align: left;
+	white-space: pre-wrap;
+}
+
+@media print {
+	.ext-mermaid {
+		break-inside: avoid;
+		page-break-inside: avoid;
+		overflow: visible;
+		border-color: #999;
+		background: none;
+	}
+}
