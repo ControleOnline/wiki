@@ -1,0 +1,12 @@
+{
+	"@metadata": {
+		"authors": [
+			"Controle Online"
+		]
+	},
+	"pdfexport-desc": "Adiciona o link \"Baixar PDF\" às páginas de conteúdo: o navegador imprime a página, sem os menus da skin, como PDF",
+	"pdfexport-button": "Baixar PDF",
+	"pdfexport-button-tooltip": "Salvar esta página em PDF (abre a janela de impressão)",
+	"pdfexport-footer": "Fonte: $1 — gerado em $2",
+	"pdf": "Baixar PDF"
+}

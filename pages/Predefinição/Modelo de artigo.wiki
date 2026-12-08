@@ -1,0 +1,34 @@
+<noinclude>Estrutura pronta de um artigo de ação, carregada ao criar uma página pelo [[Ajuda:Guia de estilo#Modelo de artigo|guia de estilo]]. Troque os textos entre colchetes e apague o que não se aplica. Só administradores editam.
+
+[[Categoria:Kit de layout]]</noinclude><includeonly>{{Hero
+|titulo=[Como fazer a tarefa]
+|subtitulo=[O que a pessoa consegue fazer e para quem é a página, em até 3 linhas.]
+}}
+{{Ficha
+|titulo=[Nome do recurso]
+|app=[App ou visão]
+|menu=[Menu → submenu]
+|perfil=[Perfil necessário]
+}}
+== Quando usar ==
+[Em que situação este procedimento se aplica.]
+
+== Antes de começar ==
+* [Permissão, cadastro ou estado necessário.]
+
+== Passo a passo ==
+{{Passos|
+{{Passo|titulo=[Primeiro passo]|texto=[Toque em '''Botão'''.]|imagem=[Arquivo.jpg]|alt=[O que o print mostra]}}
+{{Passo|titulo=[Segundo passo]|texto=[...]}}
+{{Passo|titulo=[Terceiro passo]|texto=[...]}}
+}}
+
+== Resultado esperado ==
+[O que a pessoa vê quando deu certo.]
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=[Erro que aparece]|[Causa e o que fazer.]}}
+
+== Páginas relacionadas ==
+* [[Página principal|Central de Ajuda]]
+</includeonly>

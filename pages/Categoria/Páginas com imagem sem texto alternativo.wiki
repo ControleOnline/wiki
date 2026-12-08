@@ -1,0 +1,2 @@
+__HIDDENCAT__
+Páginas que usam [[Predefinição:Carrossel]] ou [[Predefinição:Galeria]] com alguma imagem sem texto alternativo (<code>altN</code>). Preencha o texto alternativo para a página sair desta lista.
