@@ -1,0 +1,47 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Botao/styles.css]] (TemplateStyles). Só administradores editam.
+
+Link com aparência de botão. Aceita página da wiki, âncora (#Seção) ou URL. <code>estilo=secundario</code> para o contorno.
+
+== Exemplo ==
+<pre>
+{{Botao|texto=Abrir a Central|link=Página principal}} {{Botao|texto=Site|link=https://www.controleonline.com|estilo=secundario}}
+</pre>
+
+Resultado:
+
+{{Botao|texto=Abrir a Central|link=Página principal}} {{Botao|texto=Site|link=https://www.controleonline.com|estilo=secundario}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Link com aparência de botão.",
+ "format": "inline",
+ "params": {
+  "texto": {
+   "label": "Texto",
+   "description": "Rótulo do botão.",
+   "type": "string",
+   "required": true
+  },
+  "link": {
+   "label": "Link",
+   "description": "Página, âncora ou URL https://.",
+   "type": "string",
+   "required": true
+  },
+  "estilo": {
+   "label": "Estilo",
+   "description": "secundario para botão de contorno.",
+   "type": "string",
+   "suggestedvalues": [
+    "secundario"
+   ]
+  }
+ },
+ "paramOrder": [
+  "texto",
+  "link",
+  "estilo"
+ ]
+}
+</templatedata>

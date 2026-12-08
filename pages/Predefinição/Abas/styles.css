@@ -1,0 +1,28 @@
+.co-tabs {
+	margin: 1rem 0;
+	padding: 0.25rem 0.75rem 0.75rem;
+	border: 1px solid rgba(128, 128, 128, 0.35);
+	border-radius: 14px;
+	background: rgba(128, 128, 128, 0.08);
+	color: inherit;
+}
+@media print {
+	.co-tabs {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+	.co-tabs .tabber__header {
+		display: none;
+	}
+	.co-tabs .tabber__section {
+		display: block;
+		overflow: visible;
+		height: auto;
+	}
+	.co-tabs .tabber__panel {
+		display: block;
+		width: auto;
+		height: auto;
+		visibility: visible;
+	}
+}

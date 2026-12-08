@@ -1,0 +1,92 @@
+Predefinição do [[:Categoria:Kit de layout|kit de layout]] da documentação. Estilos em [[Predefinição:Abas/styles.css]] (TemplateStyles). Só administradores editam.
+
+Conteúdo em abas (TabberNeue), até 6. Parâmetros em pares: título, conteúdo. Na impressão/PDF todas as abas aparecem em sequência.
+
+== Exemplo ==
+<pre>
+{{Abas
+|Android|Abra o app e toque em Menu.
+|Web|Acesse o painel e clique em Menu.
+}}
+</pre>
+
+Resultado:
+
+{{Abas
+|Android|Abra o app e toque em Menu.
+|Web|Acesse o painel e clique em Menu.
+}}
+
+== Parâmetros ==
+<templatedata>
+{
+ "description": "Abas: pares título/conteúdo (até 6).",
+ "format": "block",
+ "params": {
+  "1": {
+   "label": "Aba 1",
+   "description": "Título da 1ª aba.",
+   "type": "string",
+   "required": true
+  },
+  "2": {
+   "label": "Conteúdo 1",
+   "description": "Conteúdo da 1ª aba.",
+   "type": "content",
+   "required": true
+  },
+  "3": {
+   "label": "Aba 2",
+   "description": "Título da 2ª aba.",
+   "type": "string",
+   "suggested": true
+  },
+  "4": {
+   "label": "Conteúdo 2",
+   "description": "Conteúdo da 2ª aba.",
+   "type": "content",
+   "suggested": true
+  },
+  "5": {
+   "label": "Aba 3",
+   "description": "Título da 3ª aba.",
+   "type": "string"
+  },
+  "6": {
+   "label": "Conteúdo 3",
+   "description": "Conteúdo da 3ª aba.",
+   "type": "content"
+  },
+  "7": {
+   "label": "Aba 4",
+   "description": "Título da 4ª aba.",
+   "type": "string"
+  },
+  "8": {
+   "label": "Conteúdo 4",
+   "description": "Conteúdo da 4ª aba.",
+   "type": "content"
+  },
+  "9": {
+   "label": "Aba 5",
+   "description": "Título da 5ª aba.",
+   "type": "string"
+  },
+  "10": {
+   "label": "Conteúdo 5",
+   "description": "Conteúdo da 5ª aba.",
+   "type": "content"
+  },
+  "11": {
+   "label": "Aba 6",
+   "description": "Título da 6ª aba.",
+   "type": "string"
+  },
+  "12": {
+   "label": "Conteúdo 6",
+   "description": "Conteúdo da 6ª aba.",
+   "type": "content"
+  }
+ }
+}
+</templatedata>

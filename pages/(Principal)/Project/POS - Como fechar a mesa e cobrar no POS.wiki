@@ -1,0 +1,49 @@
+{{DISPLAYTITLE:Como fechar a mesa e cobrar no POS}}
+{{Hero
+|titulo=Como fechar a mesa e cobrar no POS
+|subtitulo=Cobre o saldo de uma mesa no aplicativo '''POS''' (visão de garçom) e encerre a mesa depois do pagamento.
+|botao_texto=Ver o passo a passo
+|botao_link=#Passo_a_passo
+}}
+{{Ficha
+|titulo=Fechar mesa no POS
+|app=POS (visão de garçom)
+|menu=Mesas → mesa selecionada
+|perfil=Usuário autorizado a cobrar e fechar mesa
+|plataforma=Android
+}}
+== Objetivo ==
+
+Registrar o pagamento no próprio POS e deixar a mesa fechada, sem encaminhar a cobrança para o aplicativo de checkout da saída.
+
+== Quando usar ==
+
+* O pedido da mesa já está '''pronto''' (itens conferidos/servidos).
+* O cliente vai pagar com o garçom no balcão ou na mesa.
+* Você está no aplicativo '''POS''', não no aplicativo de checkout da saída.
+
+== Antes de começar ==
+
+* Acesse o POS com um usuário autorizado a cobrar e fechar mesa.
+* Confirme que a mesa correta está selecionada e que o status está '''Pronto'''.
+* Tenha em mãos o valor a receber e a forma de pagamento (dinheiro, cartão ou PIX, conforme o caixa da empresa).
+
+{{Callout|tipo=nota|Este fluxo cobre o fechamento '''no POS'''. Fechamento de várias comandas no aplicativo de checkout da saída é outro procedimento.}}
+
+== Passo a passo ==
+
+{{Passos|
+{{Passo|titulo=Abra a mesa|texto=Abra o POS e entre na mesa que será encerrada.|imagem=Co-help-pos-mesa-pronta.jpg|alt=Mesa 12 com status Pronto e total de exemplo}}
+{{Passo|titulo=Confira o resumo|texto=Mesa, itens e total. O status deve aparecer como '''Pronto'''.}}
+{{Passo|titulo=Cobre o saldo|texto=Toque em '''Cobrar saldo''' (ou equivalente na tela de fechamento).|imagem=Co-help-pos-fechar-cobrar.jpg|alt=Botões Fechar mesa e Cobrar saldo no POS}}
+{{Passo|titulo=Escolha a forma de pagamento|texto=Na tela de cobrança do POS, escolha a forma de pagamento. Exemplo: '''Dinheiro'''.|imagem=Co-help-pos-cobranca.jpg|alt=Cobrança no POS com forma Dinheiro}}
+{{Passo|titulo=Receba o valor|texto=Informe o valor recebido e toque em '''Receber em dinheiro''' (ou no botão da forma escolhida). Confirme o pagamento.|imagem=Co-help-pos-pagamento.jpg|alt=Pagamento em dinheiro confirmado}}
+{{Passo|titulo=Feche a mesa|texto=Volte à tela da mesa, toque em '''Fechar mesa''' e confirme o encerramento.|imagem=Co-help-pos-mesa-fechada.jpg|alt=Mensagem de mesa fechada com sucesso}}
+}}
+
+{{Callout|tipo=atencao|Depois de confirmar o encerramento, a mesa não deve permanecer aberta. Se continuar aberta, repita o passo 6.}}
+
+== Resultado esperado ==
+
+* O pagamento fica registrado no POS.
+* A mesa deixa de aparecer como aberta.
