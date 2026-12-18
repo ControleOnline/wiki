@@ -1,0 +1,46 @@
+{{DISPLAYTITLE:Etiquetas de envio do Mercado Livre}}
+{{Hero
+|titulo=Etiquetas de envio do Mercado Livre
+|subtitulo=Imprima as etiquetas oficiais em lote, escolha o formato e decida se a DANFE sai junto.
+}}
+{{Ficha
+|titulo=Etiquetas de envio
+|app=Manager (web) e PPC
+|menu=Integrações → Mercado Livre → Etiquetas e NF-e
+|perfil=Administrador da empresa
+}}
+== O que está disponível ==
+* Impressão em lote das etiquetas oficiais do Mercado Livre, uma por envio.
+* Dois formatos: '''A4 com 4 etiquetas por página''' e '''térmica 10×15'''.
+* Leitura do QR do Flex e do código da etiqueta por bipagem.
+* Opção por empresa '''Imprimir DANFE junto com a etiqueta''' (desligada por padrão). Desligada, os envios de agência saem só com a etiqueta.
+
+== Passo a passo ==
+{{Passos|
+{{Passo|titulo=Abra o display de expedição|texto=No PPC, abra o display de conferência do Mercado Livre.}}
+{{Passo|titulo=Escolha o formato|texto=Selecione A4 ou térmica.}}
+{{Passo|titulo=Imprima|texto=Imprima as etiquetas do dia em lote.}}
+{{Passo|titulo=Confira|texto=Bipe cada etiqueta ao embalar.}}
+}}
+
+{{Callout|tipo=nota|Envios Full não usam etiqueta da empresa: o display apenas avisa “Pedido Full”.}}
+
+== O painel de etiquetas ==
+O painel mostra quantas vendas estão presas: '''aguardando NF-e''' e '''aguardando liberação do ML'''.
+
+== Em desenvolvimento ==
+{{Callout|tipo=nota|titulo=Em breve: cache de etiquetas|O sistema vai baixar as etiquetas antes da impressão, guardá-las e apagá-las após a coleta ou entrega. Já existem as rotinas de cache e limpeza; a tela com o indicador ✓ nas etiquetas guardadas ainda será publicada.}}
+{{Callout|tipo=nota|titulo=Em breve: opções de impressão por dispositivo|A opção por dispositivo para mostrar as opções de impressão de etiquetas no display, hoje desligada em dispositivos novos, ainda está em desenvolvimento.}}
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=A etiqueta não sai|Confira se a nota fiscal já foi emitida e se o Mercado Livre liberou o envio.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Displays de expedição|Displays de expedição]]
+* [[Project/Manager/Mercado Livre/Nota fiscal (NF-e)|Nota fiscal (NF-e)]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

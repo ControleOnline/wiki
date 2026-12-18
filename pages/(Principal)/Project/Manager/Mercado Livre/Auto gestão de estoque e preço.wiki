@@ -1,0 +1,42 @@
+{{DISPLAYTITLE:Auto gestão de estoque e preço}}
+{{Hero
+|titulo=Auto gestão de estoque e preço
+|subtitulo=Deixe o sistema calcular estoque mínimo e máximo, rascunhos de compra e a faixa de preço dos anúncios.
+}}
+{{Ficha
+|titulo=Auto gestão
+|app=Manager (web)
+|menu=Integrações → Mercado Livre → Automação
+|perfil=Administrador da empresa
+}}
+== O que a auto gestão faz ==
+Uma rotina diária analisa as vendas de cada produto e, por estoque:
+* calcula o '''estoque mínimo e máximo''' a partir do giro de vendas;
+* gera o '''rascunho de compra''' do que está abaixo do mínimo;
+* calcula a '''faixa de preço''' (mínimo e máximo) e a envia à automação de preços do Mercado Livre.
+
+== Duas chaves independentes ==
+* '''Auto gerenciar estoque''': liga mínimo/máximo e compras.
+* '''Auto gerenciar preço''': liga a faixa de preço. Pode ficar desligada sem afetar o estoque.
+
+As chaves ficam por estoque (o galpão e o Full são separados) e já vêm ligadas; você desliga onde não quiser. A aba '''Automação''' mostra o estado das chaves e das rotinas.
+
+== Antes de ligar o preço ==
+{{Callout|tipo=atencao|titulo=Revise custos antes|O preço automático usa custo, taxas e piso. Com custos incompletos, a faixa pode ficar fora da realidade. Veja [[Project/Manager/Mercado Livre/Custo, preço e margem|Custo, preço e margem]].}}
+
+== Envio do preço mínimo ==
+{{Callout|tipo=nota|titulo=Sendo ligado em etapas|O envio do preço mínimo com piso está sendo ligado em etapas. Anúncios sem automação no Mercado Livre sobem direto até o mínimo, e o preço nunca desce abaixo do piso.}}
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=Anúncio não aceitou a faixa|Anúncios encerrados precisam ser religados ao anúncio ativo, e algumas promoções do Mercado Livre bloqueiam a automação. O mínimo precisa ser menor que o máximo.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Custo, preço e margem|Custo, preço e margem]]
+* [[Project/Manager/Mercado Livre/Reposição do Full|Reposição do Full]]
+* [[Project/Manager/Mercado Livre/Rotinas, filas e limpeza|Rotinas, filas e limpeza]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

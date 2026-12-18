@@ -1,0 +1,44 @@
+{{DISPLAYTITLE:Taxas e custos do Mercado Livre}}
+{{Hero
+|titulo=Taxas e custos do Mercado Livre
+|subtitulo=Veja como o sistema leva a comissão, o frete, o Flex próprio e a embalagem para o custo e a margem de cada venda.
+}}
+{{Ficha
+|titulo=Taxas e custos
+|app=Manager (web)
+|menu=Integrações → Mercado Livre → Taxas e custos
+|perfil=Administrador da empresa
+}}
+== Como as taxas são lidas ==
+Todo dia, às '''04:20''', uma rotina consulta o Mercado Livre e atualiza as taxas de cada anúncio: comissão por categoria e tipo de anúncio, tarifa fixa e frete.
+
+Quando a API e as vendas reais divergem, vale a '''regra do maior''': para cada anúncio, o sistema usa o maior valor de tarifa fixa e de frete entre o que o Mercado Livre informa e o que foi observado nas vendas. Assim a margem não é superestimada.
+
+== Flex próprio ==
+Se a entrega Flex é feita pela própria empresa, informe o custo por entrega. Ele entra no custo dos pedidos entregues dessa forma.
+
+== Embalagem ==
+* '''Embalagem padrão''': custo aplicado a todos os produtos.
+* '''Embalagem própria do produto''': na aba '''Custos e margem''' do produto.
+
+Campos vazios contam como zero.
+
+== Passo a passo ==
+{{Passos|
+{{Passo|titulo=Abra a aba|texto=Em '''Integrações → Mercado Livre''', abra a aba '''Taxas e custos'''.}}
+{{Passo|titulo=Preencha|texto=Informe o custo de '''Entrega Flex própria''' e a '''Embalagem padrão'''.}}
+{{Passo|titulo=Salve|texto=Clique em '''Salvar custos'''.}}
+}}
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=Anúncios sem taxa|Anúncios apagados ou de outra conta respondem erro na consulta. Revise o vínculo desses produtos.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Custo, preço e margem|Custo, preço e margem]]
+* [[Project/Manager/Mercado Livre/Financeiro|Financeiro]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

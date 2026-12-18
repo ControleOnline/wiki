@@ -1,0 +1,45 @@
+{{DISPLAYTITLE:Nota fiscal (NF-e) das vendas do Mercado Livre}}
+{{Hero
+|titulo=Nota fiscal (NF-e) das vendas do Mercado Livre
+|subtitulo=Entenda como a NF-e é emitida e enviada ao Mercado Livre, e o que a integração com a Receita Federal exige.
+}}
+{{Ficha
+|titulo=NF-e do Mercado Livre
+|app=Manager (web)
+|menu=Integrações → Mercado Livre → Etiquetas e NF-e
+|perfil=Administrador da empresa
+}}
+== Emissão automática ==
+Na aba '''Etiquetas e NF-e''' há o interruptor da '''emissão automática de NF-e'''. Ligado, o sistema emite a nota de cada venda e envia o XML ao Mercado Livre. Quando a nota é aceita, o envio fica liberado para a etiqueta.
+
+* Operação idempotente: a mesma venda não gera duas notas.
+* Se o Mercado Livre recusar a importação, o sistema cancela a nota e desliga o interruptor, e é preciso pedir a liberação ao Mercado Livre.
+* A numeração segue uma série própria, separada da série de outros emissores.
+
+{{Callout|tipo=atencao|titulo=Série da nota|Use uma série diferente da usada por outro emissor da empresa, para não repetir numeração.}}
+
+== Integração com a Receita Federal ==
+A emissão exige:
+* o certificado digital A1 da empresa, enviado no cadastro;
+* o CNPJ do cadastro igual ao do certificado;
+* os dados do emitente (razão social, endereço e telefone) preenchidos.
+
+O sistema verifica o titular, o CNPJ, a validade e a senha do certificado.
+
+{{Callout|tipo=nota|Alguns textos da tela da Receita Federal ainda aparecem sem acento e com nomes técnicos; a revisão está prevista.}}
+
+== Em desenvolvimento ==
+{{Callout|tipo=nota|titulo=Emissão pelo ERP|A emissão pelo sistema para todos os casos fiscais ainda está em evolução. Empresas que usam outro emissor continuam emitindo nele.}}
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=“Não bate com a empresa”|O CNPJ do cadastro da empresa está vazio ou diferente do certificado. Corrija o cadastro.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Etiquetas|Etiquetas]]
+* [[Project/Manager/Mercado Livre/Financeiro|Financeiro]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

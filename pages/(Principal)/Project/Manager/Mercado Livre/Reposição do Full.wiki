@@ -1,0 +1,50 @@
+{{DISPLAYTITLE:Reposição do Full: sugestão do Mercado Livre e cálculo da compra}}
+{{Hero
+|titulo=Reposição do Full: sugestão do Mercado Livre e cálculo da compra
+|subtitulo=Veja como o sistema lê a sugestão de reposição do Mercado Livre, limita o envio ao Full e gera o rascunho de compra.
+}}
+{{Ficha
+|titulo=Reposição do Full
+|app=Manager (web)
+|menu=Integrações → Mercado Livre → Automação
+|perfil=Administrador da empresa
+}}
+== Como funciona ==
+O Mercado Livre publica por produto uma sugestão de reposição para o Full (atualizada semanalmente). Uma rotina diária lê essa sugestão e guarda no depósito Full do sistema.
+
+A quantidade que o sistema reserva para o Full é limitada por:
+* um '''percentual da sugestão''' (padrão 40%, o teto do Full);
+* um '''teto por produto''', quando definido.
+
+O que não vai para o Full continua no estoque próprio, para as vendas Flex, agência e coleta.
+
+== Encalhe ==
+Produtos parados no Full (encalhe) são tratados pela regra do teto: a reserva para o Full nunca passa do limite configurado, para não imobilizar estoque que vende devagar. O ajuste fino dessa regra é feito pelo suporte.
+
+== Cálculo da compra ==
+A necessidade de compra considera o estoque mínimo e máximo do produto, o saldo atual (galpão e Full) e as vendas do período.
+* Os itens vão para um '''pedido de compra em rascunho''', um por fornecedor.
+* Itens sem fornecedor vão para o grupo '''Fornecedor a definir'''.
+* Os valores usam o custo do produto; enquanto o custo é estimado, o rascunho mostra isso.
+* O rascunho aberto é atualizado a cada rodada, sem duplicar.
+
+Nada é comprado automaticamente: você revisa o rascunho e decide.
+
+{{Callout|tipo=nota|Hoje o teto do Full (40%) e a frequência da compra ainda não têm campo na tela; o suporte ajusta.}}
+
+== Resultado esperado ==
+O percentual enviado ao Full fica sempre dentro do teto, e o rascunho de compra lista o que precisa ser comprado.
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=Nenhum rascunho de compra foi criado|Isso é normal quando nenhum produto está abaixo do mínimo. Confira se o estoque mínimo está calculado e se a auto gestão está ligada.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Auto gestão de estoque e preço|Auto gestão de estoque e preço]]
+* [[Project/Manager/Mercado Livre/Estoque|Estoque]]
+* [[Project/Manager/Mercado Livre/Custo, preço e margem|Custo, preço e margem]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]
