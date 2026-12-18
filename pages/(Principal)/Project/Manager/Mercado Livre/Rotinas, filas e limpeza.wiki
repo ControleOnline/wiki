@@ -1,0 +1,41 @@
+{{DISPLAYTITLE:Rotinas, filas e limpeza do Mercado Livre}}
+{{Hero
+|titulo=Rotinas, filas e limpeza do Mercado Livre
+|subtitulo=Conheça o que roda sozinho e em que horário, e como as importações pesadas são feitas em fila.
+}}
+{{Ficha
+|titulo=Rotinas e filas
+|app=Manager (web)
+|menu=Integrações → Mercado Livre → Histórico
+|perfil=Administrador da empresa
+}}
+== Princípio ==
+Sincronizações e importações pesadas rodam em '''filas''', em segundo plano. A tela mostra o andamento na aba '''Histórico'''.
+
+== Rotinas ==
+* Pedidos em aberto e dos últimos dias: conferência a cada 10 minutos.
+* Financeiro: pedidos a cada 15 minutos; faturas uma vez ao dia.
+* Taxas e custos: diariamente às 04:20.
+* Reposição do Full: diariamente às 05:30.
+* Auto gestão: diariamente às 06:00.
+* Cache de etiquetas: a cada 15 minutos; limpeza às 03:35 (em desenvolvimento).
+
+Os horários são os padrões e podem ser ajustados pelo suporte.
+
+== Limpeza ==
+* Tabelas de rotinas antigas são removidas diariamente, só quando há backup.
+* Filas temporárias são limpas de hora em hora.
+* Etiquetas guardadas são apagadas após a entrega ou em prazo configurável (padrão 15 dias).
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=Uma rotina não rodou|Veja o Histórico e peça ao suporte para conferir o último ciclo.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Auto gestão de estoque e preço|Auto gestão de estoque e preço]]
+* [[Project/Manager/Mercado Livre/Etiquetas|Etiquetas]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

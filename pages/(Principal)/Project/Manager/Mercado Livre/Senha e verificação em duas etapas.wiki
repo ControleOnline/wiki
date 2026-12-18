@@ -1,0 +1,31 @@
+{{DISPLAYTITLE:Senha e verificação em duas etapas}}
+{{Hero
+|titulo=Senha e verificação em duas etapas
+|subtitulo=Saiba quais regras valem para a senha e o que está previsto para a verificação em duas etapas.
+}}
+{{Ficha
+|titulo=Senha de acesso
+|app=Manager (web)
+|menu=Cadastro do usuário → senha
+|perfil=Qualquer usuário
+}}
+== Regras da senha ==
+* Mínimo de 6 caracteres.
+* A confirmação precisa ser igual à senha.
+* O sistema não recusa senhas por constarem em listas de vazamento.
+
+Quando algo dá errado, a tela mostra a mensagem real do erro.
+
+== Verificação em duas etapas ==
+{{Callout|tipo=nota|titulo=Em breve|A verificação em duas etapas e o login por código provisório (e-mail, WhatsApp ou aplicativo autenticador) ainda não estão disponíveis.}}
+
+{{Callout|tipo=dica|Use uma senha longa, só sua, e não a repita em outros serviços.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Conectar ou reconectar a conta|Conectar ou reconectar a conta]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

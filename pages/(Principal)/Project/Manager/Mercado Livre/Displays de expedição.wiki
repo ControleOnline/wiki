@@ -1,0 +1,42 @@
+{{DISPLAYTITLE:Displays de expedição do Mercado Livre no PPC}}
+{{Hero
+|titulo=Displays de expedição do Mercado Livre no PPC
+|subtitulo=Use a tela de conferência em uma TV com leitor de código para embalar sem errar.
+}}
+{{Ficha
+|titulo=Display de expedição
+|app=PPC
+|menu=Displays
+|perfil=Operador da expedição
+}}
+== Conferência ==
+O display de conferência pode ficar numa TV com leitor Bluetooth, sem toque na tela: o foco fica sempre no leitor.
+
+* Bipe a etiqueta para abrir o pedido e ver produtos, cor e quantidade.
+* Bipe de etiqueta cancelada, já enviada ou já conferida mostra aviso.
+* Pedidos de pack mostram todos os itens.
+* Pedidos '''Full''' não são conferidos: o display avisa “Pedido Full”.
+* Avisos somem sozinhos e a conferência aberta fecha em 2 minutos.
+* No app, o botão '''Ler com a câmera''' lê o código.
+
+== Conferência só com produtos ==
+{{Callout|tipo=nota|titulo=Em desenvolvimento|Uma tela de conferência apenas com produtos (foto grande, cor com amostra e o aviso vermelho “já separado antes” ao bipar de novo) está em desenvolvimento.}}
+
+== Separação ==
+{{Callout|tipo=nota|titulo=Em desenvolvimento|O display de separação, antes da embalagem, agrupa os itens por produto e variação, e você bipa o código do produto (EAN) e informa a quantidade separada. Ainda não está disponível para uso.}}
+
+== Display único ==
+{{Callout|tipo=nota|titulo=Em breve|Um único display para separar e conferir Mercado Livre, Amazon e Shopee, junto com o delivery, está em desenho.}}
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=O leitor parou de funcionar depois de imprimir|Clique na página para devolver o foco ao leitor e recarregue a tela se continuar.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Etiquetas|Etiquetas]]
+* [[Project/Manager/Mercado Livre/Pedidos|Pedidos]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]
