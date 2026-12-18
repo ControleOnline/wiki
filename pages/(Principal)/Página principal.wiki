@@ -1,0 +1,31 @@
+{{DISPLAYTITLE:Central de Ajuda Controle Online}}
+__NOTOC__
+
+A Central de Ajuda reúne procedimentos, atalhos e referências dos produtos da Controle Online em um só lugar.
+
+== Acesso rápido ==
+* [[Project/Manager|Manager]] - gestão operacional, financeira, produtos, pedidos e configurações.
+* [[Project/Admin|Admin]] - menus, permissões e cadastros administrativos.
+* [[Project/CRM|CRM]] - clientes, propostas, contratos, conversas e comissões.
+* [[Project/POS|POS]] - balcão, comandas, cobrança e caixa.
+* [[Project/PPC|PPC]] - produção, preparo, filas e acompanhamento operacional.
+* [[Project/Shop|Shop]] - catálogo, carrinho, checkout e pedidos online.
+* [[Project/Delivery|Delivery]] - corridas, entregas, recebíveis e operação logística.
+* [[Project/Service|Service]] - etiquetas, insumos e rotinas de suporte.
+
+== Guias mais usados ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager - Como listar colaboradores e filtrar pelo tipo de vínculo|Como listar colaboradores e filtrar pelo tipo de vínculo]]
+* [[Project/CRM/Clientes|Editar endereço de cliente]]
+* [[Project/Manager/Produtos|Produtos em grupos]]
+* [[Project/Manager - Como ver e editar o tema da empresa|Ver e editar o tema da empresa]]
+* [[Project/Delivery|Operação de entregas]]
+* [[Project/Delivery - Como ver as notas fiscais sem CT-e|Ver notas fiscais sem CT-e]]
+* [[Project/Delivery - Como emitir um CT-e e abrir o PDF|Emitir CT-e e abrir o PDF]]
+* [[Project/Delivery - Como visualizar o PDF e o detalhe de um CT-e emitido|Visualizar PDF e detalhe de um CT-e]]
+* [[Project/Admin|Acesso administrativo]]
+
+== Links úteis ==
+* [http://controleonline.com/ Site institucional]
+* [[Especial:Pesquisar|Pesquisar na ajuda]]
+* [[Project|Abrir a central]]

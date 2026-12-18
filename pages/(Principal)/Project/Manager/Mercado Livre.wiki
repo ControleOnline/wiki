@@ -1,0 +1,59 @@
+{{DISPLAYTITLE:Mercado Livre no Manager}}
+{{Hero
+|titulo=Mercado Livre no Manager
+|subtitulo=Conecte a conta, acompanhe pedidos, estoque, preços, etiquetas e notas fiscais do Mercado Livre em um só lugar.
+|botao_texto=Conectar a conta
+|botao_link=Project/Manager/Mercado Livre/Conectar ou reconectar a conta
+}}
+== Visão geral ==
+A integração com o Mercado Livre fica em '''Integrações → Mercado Livre''', no Manager. A tela é dividida em abas (conta, produtos e estoque, taxas e custos, etiquetas e NF-e, automação e histórico) e concentra o que a empresa configura.
+
+Depois de conectada, a conta traz os pedidos e os status do Mercado Livre, controla o estoque do galpão e do Full, calcula custo, preço e margem dos produtos e prepara etiquetas e notas fiscais para a expedição.
+
+{{#mermaid:flowchart LR
+  A(Conectar a conta) --> B(Pedidos e status)
+  A --> C(Estoque inicial)
+  C --> D(Baixa por venda)
+  B --> D
+  D --> E(Reposição e auto gestão)
+  B --> F(Etiquetas e NF-e)
+  F --> G(Display de expedição)
+  B --> H(Financeiro)
+}}
+
+Resumo do fluxo: depois de conectar a conta, os pedidos entram e baixam o estoque; a reposição e a auto gestão usam essas vendas para sugerir compras e preços; as etiquetas e as notas fiscais seguem para o display de expedição; cada venda também alimenta o financeiro.
+
+== Escolha um assunto ==
+{{Cards|
+{{Card|icone=🔌|titulo=Conectar a conta|texto=Conectar, reconectar e desconectar.|link=Project/Manager/Mercado Livre/Conectar ou reconectar a conta}}
+{{Card|icone=🧾|titulo=Pedidos|texto=Importação, status e histórico de vendas.|link=Project/Manager/Mercado Livre/Pedidos}}
+{{Card|icone=📦|titulo=Estoque|texto=Galpão × Full, baixa e estorno.|link=Project/Manager/Mercado Livre/Estoque}}
+{{Card|icone=🚚|titulo=Reposição do Full|texto=Sugestão do Mercado Livre e compra.|link=Project/Manager/Mercado Livre/Reposição do Full}}
+{{Card|icone=⚙️|titulo=Auto gestão|texto=Estoque mínimo/máximo e preço automáticos.|link=Project/Manager/Mercado Livre/Auto gestão de estoque e preço}}
+{{Card|icone=💲|titulo=Custo, preço e margem|texto=Custo estimado, piso de preço e margem.|link=Project/Manager/Mercado Livre/Custo, preço e margem}}
+{{Card|icone=📉|titulo=Taxas e custos|texto=Comissão, frete, Flex próprio e embalagem.|link=Project/Manager/Mercado Livre/Taxas e custos}}
+{{Card|icone=🏷️|titulo=Etiquetas|texto=Impressão em lote e bipagem.|link=Project/Manager/Mercado Livre/Etiquetas}}
+{{Card|icone=📺|titulo=Displays de expedição|texto=Conferência e separação no PPC.|link=Project/Manager/Mercado Livre/Displays de expedição}}
+{{Card|icone=💰|titulo=Financeiro|texto=Receitas, tarifas e faturas de cada venda.|link=Project/Manager/Mercado Livre/Financeiro}}
+{{Card|icone=📄|titulo=Nota fiscal (NF-e)|texto=Emissão e envio ao Mercado Livre.|link=Project/Manager/Mercado Livre/Nota fiscal (NF-e)}}
+{{Card|icone=🔄|titulo=Rotinas, filas e limpeza|texto=O que roda sozinho e em que horário.|link=Project/Manager/Mercado Livre/Rotinas, filas e limpeza}}
+{{Card|icone=🔐|titulo=Senha e verificação em duas etapas|texto=Regras de senha e o que está por vir.|link=Project/Manager/Mercado Livre/Senha e verificação em duas etapas}}
+}}
+
+== O que ainda está em desenvolvimento ==
+Alguns recursos já estão desenhados, mas ainda não estão disponíveis para todas as empresas. Cada página indica o que está pronto e o que está em breve:
+* cache de etiquetas (etiquetas baixadas antes da impressão);
+* conferência só com produtos e display de separação;
+* opção por dispositivo para mostrar as opções de impressão;
+* display único para Mercado Livre, Amazon e Shopee;
+* emissão de NF-e pelo próprio sistema para todos os casos;
+* termo de recebimento e entrega do entregador no Full;
+* login por código e verificação em duas etapas.
+
+== Páginas relacionadas ==
+* [[Project/Manager|Manager]]
+* [[Project/PPC|PPC]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

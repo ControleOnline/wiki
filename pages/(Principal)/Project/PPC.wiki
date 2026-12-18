@@ -1,0 +1,16 @@
+= PPC =
+
+{{DISPLAYTITLE:PPC}}
+
+Use o PPC para produção, preparo, filas, displays e acompanhamento operacional.
+
+== Seções principais ==
+
+<gallery mode="nolines" widths="320" heights="178">
+Arquivo:Co-app-ppc.png
+</gallery>
+
+== Displays de expedição ==
+* [[Project/Manager/Mercado Livre/Displays de expedição|Displays de expedição do Mercado Livre]] - conferência com leitor de código e etiquetas.
+
+[[Categoria:PPC]]

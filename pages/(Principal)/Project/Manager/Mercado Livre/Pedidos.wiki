@@ -1,0 +1,49 @@
+{{DISPLAYTITLE:Pedidos do Mercado Livre no Manager}}
+{{Hero
+|titulo=Pedidos do Mercado Livre no Manager
+|subtitulo=Entenda como as vendas do Mercado Livre entram no sistema, quais status existem e como acompanhar cada pedido.
+}}
+{{Ficha
+|titulo=Pedidos do Mercado Livre
+|app=Manager (web)
+|menu=Pedidos
+|perfil=Usuário com acesso a pedidos
+}}
+== Quando usar ==
+Para acompanhar vendas, conferir o status de um envio ou entender por que um pedido está parado.
+
+== Como os pedidos chegam ==
+* '''Notificações do Mercado Livre''': cada venda ou mudança de status chega por aviso automático (webhook).
+* '''Conferência periódica''': uma rotina compara os pedidos em aberto e os dos últimos dias com o Mercado Livre e corrige o que mudou.
+* '''Histórico''': ao conectar a conta, o sistema importa as vendas dos últimos 12 meses, incluindo canceladas, devolvidas, Full, Flex e de agência.
+
+Os pedidos importados do histórico não geram notificações de “pedido novo” nem baixam o estoque.
+
+== Status acompanhados ==
+Pago, pronto para enviar, em rota, entregue, não entregue/devolvido, cancelado e Full. O sistema também guarda a modalidade de envio de cada venda: '''Full''', '''Flex''' ou '''agência/coleta'''.
+
+== Vendas em pacote ==
+Quando o comprador leva vários itens no mesmo envio (pack), os pedidos ficam agrupados no mesmo envio e a conferência considera todos os itens.
+
+== Como acompanhar ==
+{{Passos|
+{{Passo|titulo=Abra os pedidos|texto=No Manager, vá em '''Pedidos'''.}}
+{{Passo|titulo=Filtre|texto=Use os filtros de status e período para chegar ao pedido.}}
+{{Passo|titulo=Abra o pedido|texto=O detalhe mostra itens, valores, status e, quando houver, a nota fiscal.}}
+}}
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=Pedido do Mercado Livre não aparece|Confira na aba '''Conta''' se a integração está conectada e a data da última notificação. A conferência periódica recupera pedidos perdidos em poucos minutos.}}
+{{Callout|tipo=atencao|titulo=O status está diferente do Mercado Livre|Aguarde a próxima conferência. Se persistir, reconecte a conta.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Conectar ou reconectar a conta|Conectar ou reconectar a conta]]
+* [[Project/Manager/Mercado Livre/Estoque|Estoque]]
+* [[Project/Manager/Mercado Livre/Etiquetas|Etiquetas]]
+* [[Project/Manager/Mercado Livre/Financeiro|Financeiro]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]
