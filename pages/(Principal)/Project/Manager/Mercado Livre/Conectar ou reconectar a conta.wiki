@@ -1,0 +1,52 @@
+{{DISPLAYTITLE:Como conectar ou reconectar a conta do Mercado Livre}}
+{{Hero
+|titulo=Como conectar ou reconectar a conta do Mercado Livre
+|subtitulo=Autorize o Mercado Livre uma vez e use o menu da integração para reconectar, copiar o endereço de notificações ou desconectar.
+}}
+{{Ficha
+|titulo=Conta do Mercado Livre
+|app=Manager (web)
+|menu=Integrações → Mercado Livre → aba Conta
+|perfil=Administrador da empresa
+}}
+== Quando usar ==
+* Na primeira vez em que a empresa passa a vender com o ERP.
+* Quando os pedidos pararam de chegar ou o Mercado Livre pediu nova autorização.
+* Para trocar a conta ligada à empresa ou desligar a integração.
+
+== Antes de começar ==
+* Tenha o usuário e a senha da conta de vendedor do Mercado Livre.
+* Entre no Manager com um usuário que administra as integrações da empresa.
+
+== Passo a passo ==
+{{Passos|
+{{Passo|titulo=Abra a integração|texto=No Manager, vá em '''Integrações''' e escolha '''Mercado Livre'''.}}
+{{Passo|titulo=Conecte|texto=Use o botão de conexão. O Mercado Livre abre uma página para você entrar e autorizar o acesso da empresa.}}
+{{Passo|titulo=Volte ao Manager|texto=Depois da autorização você volta para a tela da integração. A aba '''Conta''' mostra a conta ligada, a última notificação recebida e a última sincronização de pedidos.}}
+{{Passo|titulo=Importe os produtos|texto=Na aba de produtos e estoque, importe os anúncios para ligar cada produto ao seu anúncio.}}
+}}
+
+== Reconectar, copiar o webhook e desconectar ==
+O menu '''Mais opções''' da integração reúne três ações:
+* '''Reconectar a conta''': refaz a autorização sem perder os vínculos já feitos.
+* '''Copiar o endereço de notificações (webhook)''': usado quando for preciso conferir no Mercado Livre para onde os avisos são enviados.
+* '''Desconectar''': interrompe a integração; os pedidos já importados continuam no sistema.
+
+{{Callout|tipo=nota|Em algumas telas esse menu ainda aparece com os nomes em inglês (Reconnect Account, Copy Webhook, Disconnect). A tradução está em revisão.}}
+
+== Resultado esperado ==
+A conta aparece como conectada, os pedidos recentes são importados e os status passam a se atualizar sozinhos.
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=Os pedidos pararam de chegar|Abra a aba '''Conta''' e confira a data da última notificação. Se estiver antiga, reconecte a conta. A autorização renova sozinha, mas pode ser revogada pelo próprio Mercado Livre.}}
+{{Callout|tipo=atencao|titulo=Conectei a conta errada|Desconecte e conecte de novo, entrando com a conta de vendedor correta na página do Mercado Livre.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Pedidos|Pedidos]]
+* [[Project/Manager/Mercado Livre/Estoque|Estoque]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

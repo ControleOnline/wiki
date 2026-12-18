@@ -1,0 +1,28 @@
+= Manager =
+
+{{DISPLAYTITLE:Manager}}
+
+Use o Manager para rotinas de gestao operacional, backoffice, produtos, pedidos, financeiro e configuracoes.
+
+== Escolha uma secao ==
+
+<gallery mode="nolines" widths="320" heights="178">
+Arquivo:Co-manager-produtos.png|link=Project/Produtos - Busca em grupos de produtos
+Arquivo:Co-help-manager-devices-lista.png|link=Project/Manager/Dispositivos
+Arquivo:Co-help-manager-tema-empresa.jpg|link=Project/Manager/Tema
+Arquivo:Co-help-manager-colaboradores-filtro-colaborador.jpg|link=Project/Manager - Como listar colaboradores e filtrar pelo tipo de vínculo
+</gallery>
+
+== Acoes e comportamentos ==
+
+* [[Project/Manager - Como ver e editar o tema da empresa|Como ver e editar o tema da empresa]]
+* [[Project/Manager - Como filtrar dispositivos por tipo|Como filtrar dispositivos por tipo]]
+* [[Project/Manager - Entender filtros salvos por empresa nas listas|Como os filtros das listas sao salvos por empresa]]
+* [[Project/Manager - Como consultar e filtrar conexoes|Como consultar e filtrar as conexoes]]
+* [[Project/Produtos - Busca em grupos de produtos|Busca em grupos de produtos]]
+* [[Project/CRM - Como ver e editar os usuários de acesso no cadastro|Como ver e editar os usuários de acesso no cadastro]]
+* [[Project/CRM - Ver e gerenciar vendedor do cliente|Como ver e gerenciar o vendedor de um cliente (vinculos e comissoes)]]
+* [[Project/Manager - Como vincular franquia ou filial a uma empresa|Como vincular franquia ou filial a uma empresa]]
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]] - conta, pedidos, estoque, preços, etiquetas e notas fiscais
+
+[[Categoria:Manager]]

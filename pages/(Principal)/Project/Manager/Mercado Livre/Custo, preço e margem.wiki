@@ -1,0 +1,46 @@
+{{DISPLAYTITLE:Custo, preço e margem dos produtos}}
+{{Hero
+|titulo=Custo, preço e margem dos produtos
+|subtitulo=Entenda o custo estimado, o piso de preço e a margem exibida na lista de produtos.
+}}
+{{Ficha
+|titulo=Custo, preço e margem
+|app=Manager (web)
+|menu=Produtos → produto → aba Custos e margem
+|perfil=Administrador da empresa
+}}
+== Custo estimado ==
+Produtos sem custo real recebem um '''custo estimado de 50% do preço de venda'''. Ele é marcado como estimado e, na lista de produtos, a margem aparece com '''(est.)'''.
+
+O custo estimado é atualizado diariamente. Ele deixa de ser usado assim que o custo real existe, por:
+* cadastro do custo pelo fornecedor;
+* importação de uma planilha de custos (SKU e custo);
+* compra recebida.
+
+== Piso de preço ==
+Para que uma alta automática não alimente o próprio custo, o sistema guarda um '''piso de preço''': o menor preço que a automação pode praticar. O piso vale enquanto o custo é estimado.
+
+== Cálculo do preço mínimo ==
+O mínimo é o maior entre:
+* o cálculo (custo + embalagem + comissão + tarifa fixa/frete + impostos + margem mínima de 20%);
+* o piso.
+
+Na hora de enviar, o sistema confere o preço atual do anúncio e nunca manda um mínimo abaixo dele.
+
+== Margem ==
+A aba '''Custos e margem''' do produto mostra a decomposição: preço de venda, comissão, frete, embalagem, custo e margem.
+
+{{Callout|tipo=nota|Alguns rótulos dessa aba ainda aparecem em inglês; a tradução está em revisão.}}
+
+== Reverter ==
+O suporte pode desligar o preço automático e devolver os preços anteriores a partir do registro (snapshot) feito antes da ativação.
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Taxas e custos|Taxas e custos]]
+* [[Project/Manager/Mercado Livre/Auto gestão de estoque e preço|Auto gestão de estoque e preço]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

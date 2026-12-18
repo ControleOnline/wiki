@@ -1,0 +1,64 @@
+{{DISPLAYTITLE:Estoque do Mercado Livre: galpão, Full e baixa por venda}}
+{{Hero
+|titulo=Estoque do Mercado Livre: galpão, Full e baixa por venda
+|subtitulo=Entenda como o estoque inicial é carregado, como o galpão e o Full se separam e quando o sistema baixa ou estorna.
+}}
+{{Ficha
+|titulo=Estoque do Mercado Livre
+|app=Manager (web)
+|menu=Integrações → Mercado Livre → Produtos e estoque
+|perfil=Administrador da empresa
+}}
+== Galpão × Full ==
+O sistema mantém dois estoques separados para os produtos do Mercado Livre:
+* '''Galpão''' (estoque próprio): o disponível dos anúncios que não são Full. Atende Flex, agência e coleta.
+* '''Full''': o que está nos centros do Mercado Livre, guardado em um depósito próprio chamado '''Full'''.
+
+O estoque do Full nunca se mistura com o do galpão.
+
+== Estoque inicial ==
+A seção '''Estoque inicial''' carrega, uma vez, as quantidades do Mercado Livre para o sistema.
+
+{{Passos|
+{{Passo|titulo=Vincule os depósitos|texto=Indique qual depósito representa o galpão e qual representa o Full.}}
+{{Passo|titulo=Veja a prévia|texto=A prévia mostra, por depósito, quanto será carregado, para você conferir antes.}}
+{{Passo|titulo=Sincronize|texto=Clique em '''Sincronizar'''. A carga roda em segundo plano e o andamento aparece na tela.}}
+}}
+
+{{Callout|tipo=atencao|titulo=Faça a carga uma vez|Pedidos anteriores à carga não baixam estoque. Depois da carga, o sistema passa a baixar a cada venda.}}
+
+== Baixa e estorno por venda ==
+Cada venda baixa o estoque do depósito correspondente à logística:
+* '''Full''' baixa o depósito Full;
+* '''Flex, agência e coleta''' baixam o galpão;
+* '''Cancelamento''' estorna a baixa.
+
+== Quem manda no estoque ==
+A configuração '''marketplace-stock-master''' define qual lado é a referência:
+* '''mercadolivre''' (padrão): o Mercado Livre manda e o sistema nunca sobrescreve o estoque dos anúncios.
+* '''erp''': o sistema manda e envia o estoque aos anúncios, no máximo a cada 30 minutos.
+
+{{Callout|tipo=nota|Hoje essa configuração ainda não tem campo na tela; a mudança é feita pelo suporte.}}
+
+== Produtos duplicados ==
+Quando o mesmo produto foi cadastrado mais de uma vez por causa de anúncios repetidos, a unificação junta tudo em um produto principal:
+* os duplicados ficam inativos (não são apagados);
+* itens de pedido e linhas de estoque passam para o principal;
+* o produto principal pode ter vários anúncios, e preço e estoque são enviados a todos;
+* a operação pode ser revertida pelo suporte.
+
+Casos com conflito (pedido em aberto ou estoque nos dois produtos) são separados para decisão da empresa.
+
+== Problemas comuns ==
+{{Callout|tipo=atencao|titulo=O estoque do ERP não bate com o do Mercado Livre|Confira se a carga inicial foi feita e se o produto está ligado ao anúncio certo. Anúncios encerrados precisam ser religados ao anúncio ativo.}}
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Reposição do Full|Reposição do Full]]
+* [[Project/Manager/Mercado Livre/Auto gestão de estoque e preço|Auto gestão de estoque e preço]]
+* [[Project/Manager/Mercado Livre/Pedidos|Pedidos]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]

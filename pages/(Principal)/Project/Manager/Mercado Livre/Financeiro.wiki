@@ -1,0 +1,31 @@
+{{DISPLAYTITLE:Financeiro das vendas do Mercado Livre}}
+{{Hero
+|titulo=Financeiro das vendas do Mercado Livre
+|subtitulo=Veja como cada venda gera receitas, tarifas e faturas no financeiro da empresa.
+}}
+{{Ficha
+|titulo=Financeiro do Mercado Livre
+|app=Manager (web)
+|menu=Financeiro
+|perfil=Usuário com acesso ao financeiro
+}}
+== O que é lançado ==
+* '''Cada venda''': receita, comissão e frete. A rotina de financeiro verifica pedidos a cada 15 minutos.
+* '''Faturas mensais''' do Mercado Livre: conferidas uma vez ao dia. A fatura do mês em aberto continua sendo atualizada.
+* O '''histórico de 12 meses''' é importado ao conectar a conta.
+
+== Custo das mercadorias ==
+O CMV usa o custo do produto. Compras estimadas ficam com o status '''estimado''' até a entrada do custo real.
+
+== Limites ==
+O Mercado Livre só devolve 12 meses de histórico; períodos anteriores não são importados.
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Taxas e custos|Taxas e custos]]
+* [[Project/Manager/Mercado Livre/Pedidos|Pedidos]]
+* [[Project/Manager|Manager]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]
