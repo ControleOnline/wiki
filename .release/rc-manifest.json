@@ -1,19 +1,15 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "rc": 1,
-  "branch": "rc/1.0.6-rc.1",
-  "baseMaster": "74b511254ac71e1a28f67c37a84cfe24b953a774",
-  "baseTag": "v1.0.5",
+  "branch": "rc/1.0.7-rc.1",
+  "baseMaster": "ce98a23279038ff02b1be711d1d54e31d3fde634",
+  "baseTag": "v1.0.6",
   "tasks": [
-    1845,
-    1844,
-    1846,
-    1847
+    32
   ],
-  "taskRepository": "ControleOnline/app-community",
+  "taskRepository": "ControleOnline/wiki",
   "frozen": true,
   "repositories": {
-    "ControleOnline/wiki": "057ddec75798a38df85b982310c8e9d0f6e7d6d6",
-    "ControleOnline/mediawiki-extension-PdfExport": "430167cc5de92c37d3d1ac171ae4a85f89c80510"
+    "ControleOnline/wiki": "b5b059af751b5125014912e8ffc616ec34252410"
   }
 }
