@@ -1,0 +1,60 @@
+{{DISPLAYTITLE:Mercado Livre: regras comerciais e estoque Full}}
+{{Hero
+|titulo=Mercado Livre: regras comerciais e estoque Full
+|subtitulo=As regras de negócio que o sistema segue para o Full, o estoque por local, o preço e o frete.
+}}
+{{Ficha
+|titulo=Regras comerciais e estoque Full
+|app=Manager (web)
+|menu=Integrações → Mercado Livre
+|perfil=Administrador da empresa
+}}
+== Planejamento do Full: sugestão do Mercado Livre, teto e regra dos 40% ==
+* O sistema lê no Mercado Livre o que ele sugere enviar ao Full. A quantidade sugerida é uma '''sugestão''', não uma ordem de envio.
+* Cada produto pode ter uma '''quantidade máxima''' de envio ao Full (teto por produto).
+* Motivo: o Mercado Livre espalha as peças entre centros. As que vão para longe costumam não vender e precisam voltar.
+* '''Regra padrão:''' enviar '''40% da sugestão''', limitado pelo teto do produto e pelo estoque próprio disponível depois das reservas:
+<pre>quantidade planejada = mínimo(40% × sugestão do ML, teto do produto, estoque próprio disponível)</pre>
+* O sistema '''nunca''' envia sozinho 100% da sugestão. Enviar acima dos 40% só com decisão de um responsável.
+
+== Locais de estoque e fonte da verdade ==
+* Cada local tem o próprio saldo: depósito próprio, Full do Mercado Livre (e, depois, Amazon e Magalu). Saldo total não é o mesmo que vendável por canal.
+* '''Estoque próprio:''' a referência é o sistema. Uma mudança de estoque no sistema vai para todos os marketplaces.
+* '''Full:''' a referência é o canal. Se você mandou 300 peças e o Mercado Livre contou 299, o estoque é 299. A diferença se resolve com chamado no Mercado Livre, não com ajuste só no sistema.
+
+== Preparação para o Full ==
+* As peças saem do estoque próprio vendável já na '''preparação''' do envio, não só quando o Mercado Livre confirma.
+* Motivo: peça preparada para o Full não pode ser vendida em outro canal, porque não dá para tirar do Full nem entregar.
+
+== Sincronização sempre ligada ==
+* Produto pausado pausa o anúncio; produto que voltou ao estoque reativa o anúncio; venda baixa o estoque uma vez só.
+* Erro de sincronização fica visível, e uma rotina confere tudo periodicamente.
+
+== Preço ==
+* O sistema trabalha com o '''preço mínimo''' da automação de preços do Mercado Livre, nunca com preço fixo: o Mercado Livre pode vender acima do mínimo.
+* O mínimo é calculado com custo, embalagem, comissão, tarifa fixa, frete, impostos e margem mínima. Enquanto o custo é estimado, o mínimo nunca desce abaixo do piso de preço.
+* '''Catálogo:''' a estratégia padrão é '''empatar''' com o preço para ganhar. Também há '''ganhar''' (um pouco abaixo) e '''otimizar lucro''' (acima). Nenhuma estratégia passa por baixo do mínimo.
+* '''Fora do catálogo:''' o preço nunca é baixado para disputar; o aumento só vale com a regra salva pela empresa.
+* Sem dados de concorrência, o preço não muda.
+* Mudança de preço em massa: o suporte grava um registro (snapshot) antes e pode voltar aos preços anteriores.
+
+== Frete e logística ==
+* '''Flex:''' custo próprio de entrega de R$ 15 por produto, usado no cálculo só em anúncio Flex. Anúncio Full ou agência que também tem Flex como segundo canal usa o frete cobrado pelo Mercado Livre.
+* '''Agência do Mercado Livre:''' custo próprio de R$ 5 por produto (levar o pacote à agência).
+* Não ativar Flex em galpão de fornecedor.
+* O endereço da conta do Mercado Livre não é trocado pelo sistema.
+
+== Anúncios ==
+* Produto marcado como réplica não é publicado.
+* A margem (imposto, comissão e frete) é calculada pelo sistema antes de anunciar.
+
+== Páginas relacionadas ==
+* [[Project/Manager/Mercado Livre|Mercado Livre no Manager]]
+* [[Project/Manager/Mercado Livre/Reposição do Full|Reposição do Full]]
+* [[Project/Manager/Mercado Livre/Estoque|Estoque]]
+* [[Project/Manager/Mercado Livre/Custo, preço e margem|Custo, preço e margem]]
+* [[Project/Manager/Mercado Livre/Taxas e custos|Taxas e custos]]
+* [[Página principal|Central de Ajuda]]
+
+[[Categoria:Manager]]
+[[Categoria:Mercado Livre]]
