@@ -1,21 +1,20 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "rc": 1,
-  "branch": "rc/1.0.8-rc.1",
-  "baseMaster": "c3b681ddbb9593306f715ce076ca4743c510a93c",
-  "baseTag": "v1.0.7",
+  "branch": "rc/1.0.9-rc.1",
+  "baseMaster": "022764407606c3619b22d76c2f616aff40f05870",
   "tasks": [
-    30
+    144
   ],
-  "taskRepository": "ControleOnline/wiki",
+  "taskRepository": "ControleOnline/api-platform-integration",
   "frozen": true,
   "repositories": {
-    "ControleOnline/wiki": "e2ff20752ce8aa6cb589d19935f6b71017880109"
+    "ControleOnline/wiki": "8858d0821ec601d7053dc3dd86b31e3018130721"
   },
-  "sources": {
-    "task-30": "2c6e4c376d0ea99db60858fb6c4841a65d834237"
+  "composition": {
+    "task-144": [
+      "8858d08"
+    ]
   },
-  "validation": {
-    "rc1": "Pacote agents-brain-community#574 em lote (Kim 24/12): so a renomeacao agents-mcp -> agents-brain-community, sem mudanca de codigo."
-  }
+  "policy": "ordem Luiz 26/12 18:22 (bloco 4 Jagunços/ML)"
 }
