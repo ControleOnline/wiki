@@ -36,6 +36,7 @@ Resumo do fluxo: depois de conectar a conta, os pedidos entram e baixam o estoqu
 {{Card|icone=📺|titulo=Displays de expedição|texto=Conferência e separação no PPC.|link=Project/Manager/Mercado Livre/Displays de expedição}}
 {{Card|icone=💰|titulo=Financeiro|texto=Receitas, tarifas e faturas de cada venda.|link=Project/Manager/Mercado Livre/Financeiro}}
 {{Card|icone=📄|titulo=Nota fiscal (NF-e)|texto=Emissão e envio ao Mercado Livre.|link=Project/Manager/Mercado Livre/Nota fiscal (NF-e)}}
+{{Card|icone=📏|titulo=Regras comerciais e estoque Full|texto=Regra dos 40%, fonte da verdade, preço mínimo e frete.|link=Project/Manager/Mercado Livre/Regras comerciais e estoque Full}}
 {{Card|icone=🔄|titulo=Rotinas, filas e limpeza|texto=O que roda sozinho e em que horário.|link=Project/Manager/Mercado Livre/Rotinas, filas e limpeza}}
 {{Card|icone=🔐|titulo=Senha e verificação em duas etapas|texto=Regras de senha e o que está por vir.|link=Project/Manager/Mercado Livre/Senha e verificação em duas etapas}}
 }}
